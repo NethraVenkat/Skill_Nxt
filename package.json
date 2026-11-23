@@ -1,0 +1,19 @@
+{
+  "name": "robos-mystery-signal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test scripts/forge-engine.test.mjs scripts/challenge-engine.test.mjs scripts/learning-records.test.mjs",
+    "standalone": "node scripts/standalone.mjs"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

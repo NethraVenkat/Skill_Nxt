@@ -1,0 +1,29 @@
+.theater-feature{position:relative;overflow:hidden;border:1px solid #3b5f72;border-radius:9px;background:#091a23}
+.theater-picture{position:relative;aspect-ratio:1983 / 793;overflow:hidden;isolation:isolate}
+.theater-plate{position:absolute;inset:0;display:block;width:100%;height:100%}
+.theater-robo{
+  position:absolute;bottom:var(--robo-ground);left:var(--robo-x);width:20.8%;
+  translate:-50% 0;rotate:var(--robo-tip);transform-origin:50% 94%;
+}
+.theater-robo img{position:relative;display:block;width:100%;height:auto}
+.theater-robo::before{
+  content:"";position:absolute;inset:auto -5% -1% 0;height:6%;border-radius:50%;
+  background:#06121cbf;filter:blur(3px);
+}
+.theater-scene-label{position:absolute;left:9px;bottom:8px;padding:4px 7px;color:#f4f9fc;background:#071320da;border-radius:4px;font-size:.79rem}
+.theater-controls{margin:10px 0 5px}
+.theater-timeline{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;padding:2px 0 7px}
+.theater-timeline input{width:100%;min-width:0;accent-color:var(--mint)}
+.theater-timeline span{font-variant-numeric:tabular-nums;color:#b7e8ed;font-size:.83rem}
+.theater-inspection{display:flex;justify-content:space-between;flex-wrap:wrap;gap:7px 12px;margin:7px 0}
+.theater-inspection .track-controls{display:flex;flex-wrap:wrap;gap:5px}
+.studio .theater-inspection .secondary{min-height:33px;padding:4px 8px;font-size:.79rem}
+.theater-inspection button[aria-pressed=true],.theater-controls button[aria-pressed=true]{border-color:#69dfea;background:#153e50}
+.theater-filmstrip button{display:flex;align-items:center;flex:1;min-width:0;min-height:32px;padding:0;border:0;border-inline-end:1px solid #426779;background:#173544;cursor:pointer}
+.theater-filmstrip button:focus-visible{outline-offset:-3px}
+.theater-filmstrip .theater-thumbnail{width:100%}
+.theater-filmstrip .theater-robo::before{display:none}
+.theater-filmstrip i{pointer-events:none}
+:root[data-motion-paused] .theater-robo{rotate:none}
+@media(prefers-reduced-motion:reduce){.theater-robo{rotate:none}}
+@media(max-width:550px){.theater-scene-label{font-size:.65rem}}

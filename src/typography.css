@@ -1,0 +1,19 @@
+/* Shared page typography and a single content edge across destinations. */
+.studio[data-page]>.studio-main{padding:24px;font-family:Inter,"Segoe UI",system-ui,sans-serif;font-size:16px}
+.studio[data-page]>.studio-main>.page-body{width:100%;max-width:none;margin:0}
+.studio[data-page] .page-body>:is(.forge,.robot-trials,.workshop-overview,.my-work,.mc){width:100%;max-width:none;margin-inline:0}
+.studio[data-page]>.studio-main>h1,
+.studio[data-page] .studio-main .page-body h1{font-family:inherit;font-size:32px;line-height:1.15;font-weight:800;letter-spacing:-.035em;color:#edf6ff}
+.studio[data-page] .studio-main .page-body h2{font-family:inherit;font-size:22px;line-height:1.25;letter-spacing:-.025em}
+.studio[data-page] .studio-main .page-body h3{font-family:inherit;font-size:18px;line-height:1.3;letter-spacing:-.015em}
+.studio[data-page] .studio-main>.page-body .forge-heading{padding:0 0 16px;margin:0;align-items:center}
+.studio[data-page] .studio-main>.page-body .forge-heading h1{margin:0}
+.studio[data-page] .studio-main>.page-body .forge-heading>div{min-width:0}
+.studio[data-page] .studio-main>.page-body .forge-heading p:not(.kicker),
+.studio[data-page] .studio-main>.page-body .work-heading p:not(.work-eyebrow),
+.studio[data-page] .studio-main>.page-body .trial-heading p{font-size:16px;line-height:1.5}
+.studio[data-page] .studio-main>.page-body .mc-heading,
+.studio[data-page] .studio-main>.page-body .mc-missions{margin-left:0;margin-right:0}
+.studio[data-page]>.studio-main>h1{margin:0 0 22px}
+.studio[data-page]>.studio-main>h1::after{height:3px;width:48px;margin-top:10px}
+@media(max-width:800px){.studio[data-page]>.studio-main{padding:18px 14px}.studio[data-page]>.studio-main>h1,.studio[data-page] .studio-main .page-body h1{font-size:28px}.studio[data-page] .studio-main .page-body h2{font-size:21px}.studio[data-page] .studio-main>.page-body .forge-heading{padding:0 0 12px}}

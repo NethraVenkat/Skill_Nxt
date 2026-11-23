@@ -1,0 +1,19 @@
+/* One shared navigation geometry for every destination. */
+.studio[data-page]{--nav-width:249px;display:grid;grid-template-columns:var(--nav-width) minmax(0,1fr)}
+.studio[data-page]>.sidebar{position:fixed;inset:0 auto 0 0;width:var(--nav-width);height:100dvh;max-height:none;padding:20px 14px;display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;background:linear-gradient(150deg,#0e1b2b,#081421);border-right:1px solid #2e455a;z-index:10}
+.studio[data-page]>.studio-main{grid-column:2;min-width:0}
+.studio[data-page] .sidebar .studio-brand{height:auto;min-height:36px;display:flex;align-items:center;gap:10px;margin:0 10px 26px;padding:0;border:0;font-size:27px;line-height:34px;font-weight:850;letter-spacing:-.04em;white-space:nowrap}
+.studio[data-page] .sidebar .studio-brand>span{color:#ffbd51;font-size:27px;width:26px;flex:none}
+.studio[data-page] .sidebar nav{display:block;flex:none}
+.studio[data-page] .sidebar nav section{padding:0;margin:0;border:0}
+.studio[data-page] .sidebar nav section+section{margin-top:22px}
+.studio[data-page] .sidebar nav h2{font-size:12px;line-height:18px;font-weight:750;letter-spacing:.1em;color:#a5bdcf;margin:0 12px 9px}
+.studio[data-page] .sidebar nav a{height:44px;min-height:44px;display:flex;align-items:center;gap:13px;padding:9px 12px;margin:3px 0;border:1px solid transparent;border-radius:9px;color:#e4edf6;font-size:16px;font-weight:400;line-height:24px;box-shadow:none}
+.studio[data-page] .sidebar nav a>span{width:19px;flex:none;font-size:19px;text-align:center;color:inherit}
+.studio[data-page] .sidebar nav a:hover{background:#163244}
+.studio[data-page] .sidebar nav a[aria-current]{background:linear-gradient(90deg,#105064,#123547);border-color:#2cd3df;box-shadow:inset 3px 0 #43e3ee;color:#8cf2f7;font-weight:650}
+.studio[data-page] .sidebar .motion-pref{display:flex;gap:8px;align-items:center;margin:24px 5px 0;padding:11px;border:1px solid #2f4b60;border-radius:8px;color:#a9c2d4;font-size:12px;line-height:18px;background:#0c1f2f}
+.studio[data-page]>.mobile-bar{display:none}
+.studio[data-page=progress] .studio-main,.studio[data-page=notebook] .studio-main{padding:30px clamp(18px,2.5vw,40px)}
+@media(max-width:800px){.studio[data-page]{display:block}.studio[data-page]>.studio-main{padding:20px 14px}.studio[data-page]>.mobile-bar{display:flex;position:sticky;top:0;z-index:15;min-height:55px;padding:10px 14px}.studio[data-page]>.sidebar{display:none;top:55px;width:249px;height:calc(100dvh - 55px);box-shadow:14px 0 30px #0007}.studio[data-page]>.sidebar.is-open{display:flex}.studio[data-page] .sidebar .studio-brand{display:flex;font-size:25px;margin-bottom:20px}.studio[data-page] .sidebar nav a{font-size:15px}.studio[data-page] .sidebar nav section+section{margin-top:18px}}
+@media(min-width:801px) and (max-height:900px){.studio[data-page]>.sidebar{padding-top:16px;padding-bottom:16px}.studio[data-page] .sidebar .studio-brand{margin-bottom:20px}.studio[data-page] .sidebar nav h2{margin-bottom:6px}.studio[data-page] .sidebar nav a{height:40px;min-height:40px;margin:2px 0;padding-top:7px;padding-bottom:7px}.studio[data-page] .sidebar nav section+section{margin-top:16px}.studio[data-page] .sidebar .motion-pref{margin-top:18px;padding:8px;font-size:11px;line-height:16px}}

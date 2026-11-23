@@ -1,0 +1,54 @@
+.robo-mission{display:grid;gap:12px;--robo-edge:#38586e;--robo-surface:#0c2232}
+.robo-mission-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;padding:13px 16px;border:1px solid var(--robo-edge);border-inline-start:4px solid var(--mint);border-radius:10px;background:#122737}
+.robo-mission-title h1{font-size:clamp(1.65rem,3.35vw,3.1rem);letter-spacing:-.055em;line-height:1.04;margin:0}
+.robo-mission-title p{margin:6px 0 0}
+.robo-mission-title>div{flex:1 1 365px;min-width:0}
+.robo-test-bench,.robo-repair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.robo-driving{display:flex;flex-direction:column}
+.robo-track{position:relative;isolation:isolate;flex:1;min-height:218px;overflow:hidden;border:1px solid var(--robo-edge);border-radius:9px;background:repeating-linear-gradient(90deg,transparent 0 9.8%,#79a4bb26 10% 10.2%),repeating-linear-gradient(0deg,transparent 0 12%,#79a4bb26 12.2% 12.5%),radial-gradient(ellipse at 50% 65%,#214455,#0d2635)}
+.robo-track-line{position:absolute;inset-block:0;left:39.77%;width:20.46%;background:linear-gradient(90deg,#050c13,#091522 50%,#050c13);border-inline:1px dashed #75c8cb99;box-shadow:0 0 16px #061826aa}
+.robo-track-target{position:absolute;inset:0;z-index:2;border:0;background:none;cursor:crosshair}
+.studio .robo-track-target:focus-visible{outline-offset:-4px}
+.robo-track-scale{position:absolute;inset:auto 8px 6px;display:flex;justify-content:space-between;color:#bbd9e1;font: .72rem ui-monospace,monospace}
+.robo-rover{position:absolute;left:calc(50% + var(--robo-x));top:calc(56% + var(--robo-y));translate:-50% -50%;rotate:var(--robo-turn);width:17%;height:42%;transition:left .28s ease,top .28s ease,rotate .28s ease}
+.robo-chassis{position:absolute;inset:20% 9% 0;display:flex;justify-content:center;align-items:center;gap:12%;border-radius:18%;border:1px solid #93e8ec;background:linear-gradient(145deg,#487f8b,#14404d 65%);box-shadow:0 7px 12px #0009,inset 0 0 0 3px #87c4cf23}
+.robo-chassis::before,.robo-chassis::after{content:"";position:absolute;top:17%;bottom:12%;width:19%;border:1px solid #627b88;border-radius:4px;background:repeating-linear-gradient(0deg,#0a1720 0 3px,#314754 3px 5px);z-index:-1}
+.robo-chassis::before{left:-15%}
+.robo-chassis::after{right:-15%}
+.robo-chassis span{width:17%;aspect-ratio:1;background:#b5ffff;border-radius:50%;box-shadow:0 0 9px #58eaff}
+.robo-chassis i{position:absolute;bottom:10%;left:37%;right:37%;height:3px;border-radius:4px;background:#f8bb65}
+.robo-sensors{position:absolute;top:0;left:50%;translate:-50% 0;width:calc(97.06% + 16px);display:flex;justify-content:space-between;z-index:1}
+.robo-sensors b{display:grid;place-items:center;width:16px;height:16px;border:1px solid #86afc1;border-radius:50%;color:#c8d6df;background:#1b3343;font-size:.61rem}
+.robo-sensors [data-hit=true]{background:#8af0f1;color:#081c24;box-shadow:0 0 8px #62f9ff}
+.robo-drive-controls,.robo-rule-options{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 4px}
+.robo-positions{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.studio .robo-positions .secondary{min-height:34px;padding:5px 8px;font-size:.82rem}
+.robo-positions button[aria-pressed=true]{border-color:#69e3e8;background:#173f52;color:#e5fdff}
+.robo-prediction{padding:8px 10px;margin:9px 0 0;min-width:0;border:1px solid var(--robo-edge);border-radius:8px;background:#0c2232}
+.robo-prediction legend{padding:0 3px;font-size:.88rem;font-weight:750}
+.robo-prediction .robo-positions{margin:0}
+.robo-prediction .robo-prediction-result{color:#a6eae8;margin:7px 0 0;font-size:.82rem}
+.robo-start{margin:9px 0 0}
+.robo-phase{margin:0 0 9px}
+.robo-signal-stack{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.robo-signal-stack li,.robo-challenge{padding:9px 11px;min-width:0;border:1px solid var(--robo-edge);border-radius:8px;background:var(--robo-surface)}
+.robo-signal-stack li[data-active=true]{border-color:#6adce7;background:#123248}
+.robo-signal-stack li[data-fault=true]{border-color:#f6b555}
+.studio .robo-signal-stack h3,.studio .robo-challenge h3{font-size:.98rem;margin:0 0 4px;letter-spacing:0}
+.robo-signal-stack p,.robo-challenge p{margin:3px 0;font-size:.88rem}
+.robo-sensor-readings{display:flex;flex-wrap:wrap;gap:5px 9px}
+.robo-sensor-readings span{padding:3px 6px;border-radius:4px;background:#243e50;font-size:.82rem}
+.robo-sensor-readings [data-hit=true]{background:#1c5361;color:#d0fffb}
+.robo-wheels{display:grid;gap:4px}
+.robo-wheels div{display:grid;grid-template-columns:5ch minmax(0,1fr) 4ch;align-items:center;gap:7px;font-size:.82rem}
+.robo-wheels meter{width:100%;min-width:0}
+.robo-cycle-note{margin:7px 0 0;font-size:.83rem}
+.robo-repair{gap:10px 16px}
+.robo-repair p{margin:5px 0 7px}
+.robo-rule-options button[aria-pressed=true]{border-color:#5fdfe6}
+.robo-repair .robo-active-rule{font-size:.82rem;margin-top:8px;color:#bfd8e5}
+.robo-diagnosis{border-top:1px solid var(--robo-edge);margin-top:8px;padding-top:5px}
+.robo-run-evidence{grid-column:1/-1;margin-top:2px}
+.robo-run-evidence caption{text-align:left;font-size:.86rem;font-weight:750;margin-bottom:4px}
+.robo-run-evidence th,.robo-run-evidence td{padding:5px 7px;font-size:.82rem}
+@media(max-width:820px){.robo-test-bench,.robo-repair{grid-template-columns:minmax(0,1fr)}}

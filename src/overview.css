@@ -1,0 +1,73 @@
+.workshop-overview{--ov-border:#294456;--ov-panel:#102332;max-width:1350px;margin-inline:auto;display:grid;gap:20px}
+.ov-hero{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);min-height:340px;border:1px solid var(--ov-border);border-radius:20px;overflow:hidden;background:#0b1725}
+.ov-hero-copy{align-self:center;padding:clamp(24px,4vw,60px);position:relative;z-index:1}
+.ov-hero-copy h1{font-family:inherit;font-weight:850;letter-spacing:-.07em;font-size:clamp(3.05rem,6vw,6.6rem);line-height:.86;margin:19px 0 22px;text-wrap:balance}
+.ov-hero-copy h1 em{display:block;color:#ffc169;font-style:normal}
+.ov-hero-copy>p:not(.kicker){max-width:39ch;margin:0;color:#c6d6e4;font-size:1.04rem}
+.ov-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:24px}
+.ov-hero-art{position:relative;min-width:0;min-height:100%;overflow:hidden;background:#172f36}
+.ov-hero-art .art{position:absolute;inset:0;width:100%;height:100%;object-position:63% 50%;animation:ov-enter 1s cubic-bezier(.2,.75,.25,1) both}
+.ov-hero-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b1725a6,transparent 24%),linear-gradient(0deg,#11172238,transparent 40%)}
+@keyframes ov-enter{from{transform:scale(1.07);opacity:.7}to{transform:none;opacity:1}}
+.ov-signals{border:1px solid var(--ov-border);border-radius:16px;padding:clamp(15px,2.4vw,28px);background:linear-gradient(145deg,#142b3a,#0d1c2a)}
+.ov-section-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.ov-section-head h2,.ov-work-card h2{font-size:clamp(1.25rem,2.2vw,1.74rem);margin:0 0 5px}
+.ov-section-head p{margin:0}
+.ov-timeline{display:grid;grid-template-columns:auto minmax(0,1fr) max-content;align-items:center;gap:12px;margin:16px 0 13px;color:#b7cbd9}
+.studio .ov-play{justify-content:flex-start;min-width:8.5rem;min-height:36px;padding:6px 9px;font-size:.82rem}
+.ov-play span{width:1.05em;text-align:center}
+.ov-timeline-track{position:relative;display:flex;align-items:center;min-width:0;height:36px}
+.ov-timeline-rail{position:absolute;inset-inline:8px;top:16px;height:4px;border-radius:5px;background:#36566a;pointer-events:none}
+.ov-timeline-fill{display:block;width:var(--playhead);height:100%;border-radius:inherit;background:#42e5ef}
+.ov-bump-marker{position:absolute;left:var(--bump);top:-5px;height:14px;width:2px;background:#ffc169}
+.ov-timeline input{position:relative;width:100%;height:36px;margin:0;appearance:none;background:transparent;cursor:ew-resize}
+.ov-timeline input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;border:2px solid #e9feff;background:#42e5ef;box-shadow:0 0 12px #43e3ee99}
+.ov-timeline input::-moz-range-thumb{width:13px;height:13px;border-radius:50%;border:2px solid #e9feff;background:#42e5ef}
+.ov-time{min-width:9ch;text-align:right;color:#a2f4f6;font:.8rem ui-monospace,monospace;white-space:nowrap}
+.ov-channel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.ov-channel{--channel:#55e2ef;min-width:0;border:1px solid #2d4b5d;border-radius:11px;background:#0a1b29;padding:12px}
+.ov-channel[data-signal="picture"]{--channel:#ffc169}
+.ov-channel[data-signal="motion"]{--channel:#adedae}
+.ov-channel[data-at-bump="true"]{border-color:color-mix(in srgb,var(--channel) 75%,#263d50)}
+.ov-channel h3{display:flex;align-items:center;gap:8px;font-size:1rem;margin:0 0 8px}
+.ov-channel h3 span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--channel)}
+.ov-scope{position:relative;aspect-ratio:4.7;min-height:45px;overflow:hidden;border-radius:6px;background:repeating-linear-gradient(90deg,transparent 0 13%,#164050 13% 13.3%),#102633}
+.ov-scope svg,.ov-scope .theater-picture{display:block;width:100%;height:100%;position:absolute;inset:0}
+.ov-channel[data-signal=picture] .ov-scope{aspect-ratio:2.5}
+.ov-scope i{position:absolute;top:0;bottom:0;width:1px;background:#e4ffff}
+.ov-scope polyline{fill:none;stroke:var(--channel);stroke-width:1.35;vector-effect:non-scaling-stroke}
+.ov-scope .ov-baseline{stroke:#325465;vector-effect:non-scaling-stroke}
+.ov-scope .ov-playhead{stroke:#c6fcff;vector-effect:non-scaling-stroke}
+.ov-scope circle{fill:var(--channel)}
+.ov-channel p{margin:8px 0;font-size:.87rem}
+.ov-channel a,.ov-work-card>a{color:#8eedf1;font-size:.89rem;font-weight:700;text-underline-offset:.2em}
+.ov-channel a:hover,.ov-work-card>a:hover{text-decoration:underline}
+.ov-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ov-work-card{display:grid;align-content:start;justify-items:start;gap:9px;min-width:0;border:1px solid var(--ov-border);border-radius:13px;background:var(--ov-panel);padding:clamp(15px,2.2vw,25px)}
+.ov-work-card h2{margin:0}
+.ov-work-card .ov-work-title{font-size:1rem;color:#eaf5fb;margin:0;overflow-wrap:anywhere}
+.ov-progress{width:100%;display:grid;gap:5px;color:#bed0dd;font-size:.78rem}
+.ov-progress progress{width:100%;height:6px;accent-color:var(--mint)}
+.ov-work-card>a{margin-top:5px}
+.ov-source{font-size:.75rem;color:#a5d3da;margin-left:5px}
+.ov-reading{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.ov-reading div{display:flex;gap:5px;align-items:baseline;padding:5px 8px;background:#0b1d2b;border-radius:5px}
+.ov-reading dt,.ov-reading small{color:#adc8d7;font-size:.76rem}
+.ov-reading dd{margin:0;font-variant-numeric:tabular-nums}
+.ov-empty,.ov-conclusion{margin:0;overflow-wrap:anywhere}
+.ov-conclusion{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(max-width:900px){.ov-hero-copy{padding:24px}.ov-hero{min-height:315px}}
+@media(max-width:680px){
+  .workshop-overview{gap:14px}
+  .ov-hero,.ov-channel-grid,.ov-work-grid{grid-template-columns:minmax(0,1fr)}
+  .ov-hero-copy{padding:22px}
+  .ov-hero-art{min-height:220px}
+  .ov-hero-art::after{background:linear-gradient(180deg,#0b172545,transparent 24%)}
+  .ov-hero-copy h1 em{display:inline}
+  .ov-channel p{min-height:0}
+}
+@media(max-width:480px){
+  .ov-timeline{grid-template-columns:auto minmax(0,1fr);gap:4px 10px}
+  .ov-time{grid-column:2;grid-row:1}
+  .ov-timeline-track{grid-column:1/-1;grid-row:2}
+}
