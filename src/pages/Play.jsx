@@ -42,8 +42,9 @@ function Play({ blip }) {
     setVerdict(null); setRound(r => r + 1);
   };
   const judge = ok => {
+    if (verdict === "ok") return;
     setVerdict(ok ? "ok" : "no");
-    if (ok) { setScore(s => s + 1); blip(980); setTimeout(next, 1000); }
+    if (ok) { setScore(s => s + 1); blip(980); }
     else blip(320, "square");
   };
   const switchGame = id => {
@@ -159,6 +160,7 @@ function Play({ blip }) {
                 {verdict === "ok" ? "Yes! That's right." : "Not quite — look again and try once more."}
               </div>
             )}
+            {verdict === "ok" && game !== "sorting" && <button className="ansbtn" onClick={next}>Next question →</button>}
             <div className="scoreline">Score {score}{game !== "sorting" ? " · Round " + (round + 1) : ""}</div>
           </div>
         </div></div>

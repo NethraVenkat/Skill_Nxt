@@ -154,7 +154,7 @@ function Scene17({ scene, focusMode, blip, onSolved }) {
     t = setTimeout(tick, 250);
     return () => clearTimeout(t);
   }, [running]);
-  useEffect(() => { if (phase === 'sort' && left <= 0) director.goTo('s17-up'); }, [phase, left, director]);
+
   useEffect(() => { if (phase === 'up') { if (onSolved) onSolved(); if (blip) { blip(880); } } }, [phase, onSolved, blip]);
   useEffect(() => { if (counting && blip) blip(phase === 'go' ? 1040 : 620); }, [phase, counting, blip]);
 

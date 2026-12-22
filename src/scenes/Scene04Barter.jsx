@@ -80,7 +80,7 @@ function TradePaths({ apple, pencil, gave, traded, aspect, labels, rings, lift: 
   );
 }
 
-function Scene04({ focusMode, blip }) {
+function Scene04({ focusMode, blip, onSolved }) {
   useInputModality();
   const { layout, aspect, director, rootProps } = useCinematicScene(CONTRACT, {
     scene: 4,
@@ -113,6 +113,7 @@ function Scene04({ focusMode, blip }) {
     set(a => ({ pick: id, attempt: a.attempt + 1 }));
     const right = q.choices.find(c => c.id === id).correct;
     if (blip) blip(right ? 980 : 330, right ? 'sine' : 'square');
+    if (right && q === SCENE04.q2 && onSolved) onSolved();      /* both questions answered: Next unlocks */
   };
   const replay = () => { setGave({ apple: false, pencil: false }); setQ1(NONE); setQ2(NONE); director.reset('s4-establish'); };
 

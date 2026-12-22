@@ -7,11 +7,7 @@ function Scene05({ blip }) {
   const [glow,setGlow] = useState(null);      /* "farmer" | "milk" | "both" */
   const [hot,setHot] = useState(false);
   const [told,setTold] = useState(false);
-  useEffect(() => {
-    const t = [setTimeout(() => setBeat(1), 1600), setTimeout(() => setBeat(2), 4400),
-               setTimeout(() => setBeat(3), 7400), setTimeout(() => setBeat(4), 10000)];
-    return () => t.forEach(clearTimeout);
-  }, []);
+
   const flash = who => { setGlow(who); blip(who === "milk" ? 660 : 780); setTimeout(() => setGlow(null), 2200); };
   const lesson = () => { setHot(true); flash("both"); setTimeout(() => setHot(false), 3200); };
   const ringF = glow === "farmer" || glow === "both";
@@ -19,6 +15,7 @@ function Scene05({ blip }) {
 
   return (
     <div className="s2">
+      {beat < 4 && <button className="contbtn" style={{position: "absolute", bottom: 16, right: 16, zIndex: 50}} onClick={() => setBeat(b => b + 1)}>Next →</button>}
       <div className={"s2cam s5cam b" + beat}>
         <img className="s2back" src={A.P5BG} alt="" aria-hidden="true" draggable="false"/>
         <div className="s2plate p5plate">

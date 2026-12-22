@@ -22,14 +22,7 @@ const S7_LINKS = [
 function Scene07({ blip, onSolved, solved }) {
   const [beat,setBeat] = useState(0);
   const [ans,setAns] = useState(solved ? "a" : null);
-  useEffect(() => {
-    const T = [1400,3400,5600,8400,10000,11600,12800,14000,15200,16900,18600];
-    const t = T.map((ms,i) => setTimeout(() => {
-      setBeat(i + 1);
-      if (i === 3) blip(520); if (i === 4) blip(880); if (i >= 5 && i <= 8) blip(700 + (i - 5) * 90);
-    }, ms));
-    return () => t.forEach(clearTimeout);
-  }, []);
+
   const pick = v => {
     setAns(v);
     if (v === "a") { blip(980); onSolved && onSolved(); }
@@ -43,6 +36,7 @@ function Scene07({ blip, onSolved, solved }) {
 
   return (
     <div className="s2">
+      {beat < 11 && <button className="contbtn" style={{position: "absolute", bottom: 16, right: 16, zIndex: 50}} onClick={() => setBeat(b => b + 1)}>Next →</button>}
       <div className={"s2cam s7cam b" + beat}>
         <img className="s2back" src={A.P5BG} alt="" aria-hidden="true" draggable="false"/>
         <div className="s2plate p7plate">

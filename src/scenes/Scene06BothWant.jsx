@@ -12,11 +12,7 @@ const S6_STARS = [
 function Scene06({ blip, onSolved, solved }) {
   const [beat,setBeat] = useState(0);
   const [ans,setAns] = useState(solved ? "b" : null);
-  useEffect(() => {
-    const T = [1200,3200,5200,6600,7800,9200,10800];
-    const t = T.map((ms,i) => setTimeout(() => { setBeat(i + 1); if (i === 4) blip(300,"square"); }, ms));
-    return () => t.forEach(clearTimeout);
-  }, []);
+
   const pick = v => {
     setAns(v);
     if (v === "b") { blip(980); onSolved && onSolved(); }
@@ -31,6 +27,7 @@ function Scene06({ blip, onSolved, solved }) {
 
   return (
     <div className="s2">
+      {beat < 7 && <button className="contbtn" style={{position: "absolute", bottom: 16, right: 16, zIndex: 50}} onClick={() => setBeat(b => b + 1)}>Next →</button>}
       <div className={"s2cam s6cam b" + beat}>
         <img className="s2back" src={A.P5BG} alt="" aria-hidden="true" draggable="false"/>
         <div className="s2plate p6plate">

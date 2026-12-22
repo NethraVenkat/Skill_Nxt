@@ -21,7 +21,7 @@
 .c14-step:nth-child(4){background:#7E4F26}
 /* a brass value plate on each step: folded flat until its money arrives */
 .c14-plate{position:absolute;left:50%;bottom:12%;padding:.1em .6em .12em;border-radius:3px;white-space:nowrap;
-  font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.1;font-size:clamp(12px,2.1cqh,22px);color:#3A2206;
+  font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.1;font-size:clamp(15px,2.1cqh,22px);color:#3A2206;
   background:#E2B858;border:1px solid #8C6420;border-top-color:#F6DA92;
   transform-origin:50% 100%;transform:translateX(-50%) rotateX(90deg);opacity:0;
   transition:transform .55s cubic-bezier(.3,.8,.3,1.25),opacity .3s ease}
@@ -54,7 +54,7 @@
 
 /* ── phones / portrait ── */
 .layout-tall .c14-held{left:50%;translate:-50% 0;width:min(90cqw,620px);top:14cqh}
-.layout-tall .c14-plate{font-size:clamp(12px,2.2cqh,18px)}
+.layout-tall .c14-plate{font-size:clamp(15px,2.2cqh,18px)}
 
 @media (prefers-reduced-motion:reduce){
   .c14-set,.c14-riser,.c14-plate,.c14-mark,.c14-piece{transition:none!important}

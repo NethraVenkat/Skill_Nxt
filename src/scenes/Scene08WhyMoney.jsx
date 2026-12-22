@@ -28,17 +28,10 @@ function Scene08({ blip, onSolved, solved }) {
   const [beat,setBeat] = useState(0);
   const [ans,setAns] = useState(solved ? "a" : null);
   const [zoom,setZoom] = useState(false);
-  useEffect(() => {
-    const T = [1200,3400,5200,6600,9200,11000,13800,15400,18000,20400];
-    const t = T.map((ms,i) => setTimeout(() => {
-      setBeat(i + 1);
-      if (i === 2) blip(820); if (i === 3) blip(900); if (i === 5) blip(760); if (i === 6) blip(680); if (i === 8) blip(940);
-    }, ms));
-    return () => t.forEach(clearTimeout);
-  }, []);
+
   const pick = v => {
     setAns(v);
-    if (v === "a") { blip(980); onSolved && onSolved(); setTimeout(() => setZoom(true), 3800); setTimeout(() => setZoom(false), 7200); }
+    if (v === "a") { blip(980); onSolved && onSolved(); setZoom(true); }
     else { blip(330,"square"); setTimeout(() => setAns(x => (x === v ? null : x)), 2400); }
   };
   const right = ans === "a";
@@ -46,6 +39,7 @@ function Scene08({ blip, onSolved, solved }) {
 
   return (
     <div className="s2">
+      {beat < 10 && <button className="contbtn" style={{position: "absolute", bottom: 16, right: 16, zIndex: 50}} onClick={() => setBeat(b => b + 1)}>Next →</button>}
       <div className={"s2cam s8cam b" + beat + (zoom ? " zoom" : "")}>
         <img className="s2back" src={A.P5BG} alt="" aria-hidden="true" draggable="false"/>
         <div className="s2plate p8plate">

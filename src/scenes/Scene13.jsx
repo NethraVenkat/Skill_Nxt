@@ -207,7 +207,7 @@ function Tags({ phase, answer, miss, onPick, homeRef, round }) {
   );
 }
 
-function Scene13({ scene, focusMode, blip }) {
+function Scene13({ scene, focusMode, blip, onSolved }) {
   useInputModality();
   const { layout, director, rootProps, stageRef } = useCinematicScene(COINS13, { scene });
   const st = STAGE[layout];
@@ -217,6 +217,8 @@ function Scene13({ scene, focusMode, blip }) {
   const [miss, setMiss] = useState(null);          /* { round, id, n } — a wrong tag, this round */
   const missNow = miss && miss.round === c && phase === 'ask' ? miss : null;
   useEffect(() => { setMiss(null); }, [c]);
+  /* every round answered: the lesson may move on */
+  useEffect(() => { if (phase === 'done' && onSolved) onSolved(); }, [phase, onSolved]);
 
   const pick = id => {
     if (phase !== 'ask') return;

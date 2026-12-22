@@ -57,7 +57,7 @@ const STAGE = {
   tall: {
     table: { apron: 8, top: 46 },
     rupi: { x: 20, y: 40, h: 30 },
-    board: { x: 70, y: 51, w: 56, h: 18 },
+    board: { x: 67, y: 51, w: 52, h: 18 },   /* room for the swing as it drops in */
     rest: 34, restLow: 16.5, tagY: 30, tagLow: 12, signY: 40,
     bubbleW: 86,
     steps: {

@@ -25,11 +25,11 @@
 /* contextual caption — a line of text and two small controls, not a panel */
 .bn-caption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4em .9em;
   padding:.35em .7em;border-radius:.5em;background:rgba(10,26,44,.78);
-  font-family:"Nunito",sans-serif;font-size:clamp(13px,1.35cqw,19px);color:#FFF7E2}
+  font-family:"Nunito",sans-serif;font-size:clamp(15px,1.35cqw,19px);color:#FFF7E2}
 .bn-name b{font-family:"Baloo 2",sans-serif;font-size:1.25em;color:#FFE08A}
 .bn-hint{opacity:.9}
 .bn-actions{display:flex;gap:.5em}
-.bn-actions button{min-height:40px;min-width:44px;padding:.3em .95em;border-radius:.5em;font-weight:800;color:#12395F;background:#FCF6E6;
+.bn-actions button{min-height:44px;min-width:44px;font-size:inherit;padding:.3em .95em;border-radius:.5em;font-weight:800;color:#12395F;background:#FCF6E6;
   box-shadow:0 .18em 0 #C9B78C}
 .bn-actions button:hover{transform:translateY(-1px)}
-.layout-tall .bn-caption{font-size:clamp(13px,3.8cqw,17px)}
+.layout-tall .bn-caption{font-size:clamp(15px,3.9cqw,17px)}

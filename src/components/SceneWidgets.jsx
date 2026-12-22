@@ -117,9 +117,10 @@ function WQuiz({ rounds, blip, heading }) {
   const [i,setI] = useState(0), [v,setV] = useState(null), [sc,setSc] = useState(0);
   const r = rounds[i % rounds.length];
   const answer = a => {
+    if (v === "ok") return;
     const ok = a === r.a;
     setV(ok ? "ok" : "no");
-    if (ok) { setSc(s => s + 1); blip(980); setTimeout(() => { setI(x => x + 1); setV(null); }, 1000); }
+    if (ok) { setSc(s => s + 1); blip(980); }
     else blip(320, "square");
   };
   return (
@@ -134,6 +135,7 @@ function WQuiz({ rounds, blip, heading }) {
       {v && <div className={"gverdict " + v}>{v === "ok"
         ? ("Yes! That's right." + (r.name ? " " + r.a + " — " + r.name + "." : ""))
         : "Not quite — look again and try once more."}</div>}
+      {v === "ok" && <button className="gopt" onClick={() => { setI(x => x + 1); setV(null); }}>Next question →</button>}
       <div className="gscore">Score {sc} · Round {i + 1}</div>
     </div></div>
   );
@@ -254,10 +256,11 @@ function WTrade4({ blip }) {
       </div>
       {step === 0 && (
         <div className="gopts">
-          <button className="gopt" onClick={() => { setStep(1); blip(980); setTimeout(() => setStep(2), 900); }}>Yes</button>
+          <button className="gopt" onClick={() => { setStep(1); blip(980); }}>Yes</button>
           <button className="gopt ghost" onClick={() => blip(320,"square")}>No</button>
         </div>
       )}
+      {step === 1 && <button className="gopt" onClick={() => setStep(2)}>Next →</button>}
       {step === 2 && <div className="gverdict ok">I give you this apple, you give me this pencil. That is <b>barter</b>!</div>}
     </div></div>
   );
@@ -275,7 +278,7 @@ function WTrade6({ blip }) {
     const right = yes === c.ok;
     setV(right ? "ok" : "no");
     blip(right ? 980 : 320, right ? "sine" : "square");
-    if (right) setTimeout(() => { setI(x => (x + 1) % CASES.length); setV(null); }, 1600);
+
   };
   return (
     <div className="gpanel"><div className="in">
@@ -289,6 +292,7 @@ function WTrade6({ blip }) {
         <button className="gopt ghost" onClick={() => answer(false)}>No</button>
       </div>
       {v && <div className={"gverdict " + v}>{v === "ok" ? c.why : "Look again — do BOTH people want the trade?"}</div>}
+      {v === "ok" && <button className="gopt" onClick={() => { setI(x => (x + 1) % CASES.length); setV(null); }}>Next scenario →</button>}
       <div className="gscore">Scenario {i + 1} of {CASES.length}</div>
     </div></div>
   );

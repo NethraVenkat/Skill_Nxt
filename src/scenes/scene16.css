@@ -50,9 +50,9 @@
   border:.55cqh solid #A87440;border-bottom-width:1.2cqh;border-bottom-color:#7A4A22;box-sizing:border-box;
   transition:transform .15s cubic-bezier(.3,.8,.3,1.4),border-color .2s ease}
 .c16-label{position:absolute;left:50%;bottom:-1cqh;translate:-50% 0;z-index:2;padding:.05em .45em .08em;border-radius:3px;white-space:nowrap;
-  font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.1;color:#3A2206;font-size:clamp(12px,2.2cqh,20px);
+  font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.1;color:#3A2206;font-size:clamp(15px,2.2cqh,20px);
   background:#E2B858;border:1px solid #8C6420;border-top-color:#F6DA92}
-.layout-tall .c16-label{font-size:clamp(12px,3.6cqw,17px)}
+.layout-tall .c16-label{font-size:clamp(15px,3.9cqw,17px)}
 .c16-landed{position:absolute;left:12%;right:12%;top:14%;width:76%;transform:scaleY(.55) rotate(-4deg);transform-origin:50% 0;border-radius:2%}
 .c16-tray:hover .c16-tray-in{transform:translateY(-3px);border-color:#C08A52}
 .c16-tray:active .c16-tray-in{transform:translateY(2px);transition-duration:.05s}

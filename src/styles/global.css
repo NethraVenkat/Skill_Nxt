@@ -555,7 +555,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
 .jhead{text-align:center;margin:2px 0 14px;flex:none}
 .jhead h1{font-family:"Baloo 2";font-weight:800;font-size:clamp(24px,2.6vw,40px);margin:0;color:#fff;
   letter-spacing:.3px;text-shadow:0 3px 18px rgba(0,0,0,.5);animation:jUp .6s cubic-bezier(.2,.9,.3,1)}
-.jhead p{margin:7px 0 0;font-weight:700;font-size:clamp(12px,1.05vw,15.5px);color:#9DB7D2;
+.jhead p{margin:7px 0 0;font-weight:700;font-size:clamp(15px,1.05vw,17px);color:#9DB7D2;
   animation:jUp .6s cubic-bezier(.2,.9,.3,1) .12s backwards}
 .jhead p b{color:var(--gold);font-weight:800}
 @keyframes jUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
@@ -573,14 +573,14 @@ button{font-family:inherit;color:inherit;border:0;background:none;padding:0;curs
   transition:transform .5s cubic-bezier(.2,.9,.3,1);transform:scale(1.02)}
 .lcard .art::after{content:"";position:absolute;inset:0;
   background:linear-gradient(rgba(4,14,26,0) 38%,rgba(4,14,26,.72) 68%,rgba(3,11,21,.94) 100%)}
-.lcard .badge{position:absolute;left:9px;top:9px;z-index:3;width:27px;height:27px;border-radius:50%;
-  display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:13px;color:#08243B;
+.lcard .badge{position:absolute;left:9px;top:9px;z-index:3;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;font-family:"Baloo 2";font-weight:800;font-size:15px;color:#08243B;
   background:var(--c);box-shadow:0 3px 10px rgba(0,0,0,.45),inset 0 -2px 0 rgba(0,0,0,.18);
   transition:transform .26s cubic-bezier(.2,1.5,.4,1),box-shadow .26s}
 .lcard .meta{position:absolute;left:11px;right:11px;bottom:9px;z-index:3}
-.lcard .meta b{display:block;font-family:"Baloo 2";font-weight:700;font-size:clamp(11.5px,.92vw,14.5px);line-height:1.16;color:#EDF5FD;
+.lcard .meta b{display:block;font-family:"Baloo 2";font-weight:700;font-size:clamp(15px,.95vw,17px);line-height:1.16;color:#EDF5FD;
   text-shadow:0 2px 6px rgba(0,0,0,.7);transition:color .2s}
-.lcard .meta span{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:clamp(9.5px,.72vw,11.5px);font-weight:700;color:#A8C0D6}
+.lcard .meta span{display:flex;align-items:center;gap:4px;margin-top:3px;font-size:15px;font-weight:700;color:#A8C0D6}
 .lcard .bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:4;background:rgba(255,255,255,.1)}
 .lcard .bar i{display:block;height:100%;width:0;background:var(--c);transition:width .45s ease}
 .lcard:hover{transform:translateY(-7px);box-shadow:0 20px 38px rgba(2,10,20,.62),0 0 0 1px var(--c),0 0 26px -6px var(--c)}
@@ -1960,3 +1960,69 @@ html,body,#root{max-width:100%;overflow-x:hidden}
   .s11row{font-size:3.4cqw}
   #s11rupi{display:none}
 }
+
+/* ══════════ Home + Scene 01 — framing on every screen shape ══════════
+   Both pages are one painted plate (the title, the board and the signpost are in
+   the artwork), so the plate keeps its proportions and is FRAMED, never
+   letterboxed inside a darkened copy of itself:
+     landscape  the plate covers the frame (a few % cropped, never stretched)
+     portrait   the plate is sized so the part that matters fills the width
+                (Home: the title and the Start button; Scene 01: Rupi, then the
+                money board), standing on the bottom edge; above it the sky
+                simply continues in its own colour. No filter, no blur, no copy. */
+.home{container:home / size;background:linear-gradient(180deg,#4F8FB0 0%,#76B2CF 100%)}
+.hplate{overflow:hidden}
+/* (named: the plate is itself a container, so its children must ask the page, not the plate) */
+@container home (max-aspect-ratio:6/5){
+  /* the Start button stays exactly over the one painted in the artwork; Rupi stands beside it */
+  .hplate{width:min(100cqh * 1367 / 794,205cqw);height:auto;top:auto;bottom:0;left:0;translate:-18.5% 0}
+  #hrupi{left:53.5%;top:76.3%;width:10%;height:23.7%}
+  .startbtn{font-size:2.4cqw}
+  /* the sky continues above the plate: its top edge melts into that colour (a colour ramp, not a blur) */
+  .hplate::before{content:"";position:absolute;left:0;right:0;top:0;height:16%;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,#76B2CF,rgba(118,178,207,0))}
+}
+
+.s01host{background:linear-gradient(180deg,#3B7AA2 0%,#67A2CB 100%)}
+.s01host .plate{height:100%;width:auto;translate:-51.4% -50%}
+@container (min-aspect-ratio:1355/778){.s01host .plate{width:100%;height:auto;translate:-50% -50%}}
+@container (max-aspect-ratio:6/5){
+  /* the camera frames Rupi while he greets the class, then the money board */
+  .s01host .plate{--fx:0;width:min(100cqh * 1355 / 778,185cqw);height:auto;top:auto;bottom:0;left:0;
+    translate:calc(var(--fx) * -100%) 0;transition:translate 1.4s cubic-bezier(.45,.05,.3,1)}
+  /* Rupi's greeting has been read: it leaves when the camera turns to the board (it would sit half off-screen) */
+  .s01host .plate::before{content:"";position:absolute;left:0;right:0;top:0;height:14%;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,#67A2CB,rgba(103,162,203,0))}
+  .s01host .cam{transform:none!important}
+  /* the place line stays on screen on phones, over the board */
+  .s01host .caption{display:flex;left:35%;width:52%;top:30%}
+  .s01host .caption b{font-size:clamp(15px,3.9cqw,19px);padding:7px 14px 8px;text-align:center}
+}
+.s01host .caption b{font-size:clamp(15px,1.35vw,23px)}
+@media (prefers-reduced-motion:reduce){.s01host .plate{transition:none}}
+
+/* Give the individual views their own proportions rather than the reference sheet's. */
+img[src*="supplied-money"][src*="#coin-"] { aspect-ratio: 1; }
+img[src*="supplied-money"][src*="#note-"] { aspect-ratio: 2.17; }
+
+/* Welcome selections show an overlay while the scene framing stays fixed. */
+.app .s01host .cam, .s01host .camdrift { transform: none; animation: none; transition: none; }
+.s01host .plate { transition: none; }
+.welcome-place-popup { position: absolute; z-index: 20; left: 50%; bottom: 8%;
+  transform: translateX(-50%); width: max-content; max-width: min(85%, 680px);
+  padding: 12px 24px; border: 2px solid #F5B82E; border-radius: 22px;
+  background: #12395F; color: #FFF6E2; text-align: center; pointer-events: none;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28); font-family: "Baloo 2", sans-serif;
+  font-size: clamp(16px, 2cqw, 24px); }
+/* A closed metal cylinder: separated faces, bevels, and 72 ridged side panels. */
+.flipper.coin .face { border-radius: 50%; transform: translateZ(6px); }
+.flipper.coin .face.back { transform: rotateY(180deg) translateZ(6px); }
+.flipper.coin img { filter: none; }
+.flipper.coin .face::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
+  pointer-events: none; box-shadow: inset 0 0 0 1px rgba(255,255,255,.6), inset 0 0 0 3px rgba(38,27,8,.3); }
+.coin-rim { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+.coin-rim i { position: absolute; left: 50%; top: 50%; width: 12px; height: 8.8px;
+  margin: -4.4px 0 0 -6px; backface-visibility: hidden;
+  box-shadow: inset 0 1px rgba(255,255,255,.34), inset 0 -1px rgba(0,0,0,.35);
+  background-image: linear-gradient(90deg,rgba(255,255,255,.2),transparent 22%,rgba(0,0,0,.22) 50%,transparent 78%); }
+@media (prefers-reduced-motion: reduce) { .flipper.snap { transition: none; } }

@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { ManualControls } from './manualControls';
+import { useCallback, useContext, useEffect, useRef } from 'react';
 import { useMotionFreeze } from './motion';
 import { preloadImages, preloadStats } from './preload';
 import { useSceneDirector } from './SceneDirector';
@@ -54,6 +55,12 @@ function useCinematicScene(contract, { scene, onEnter, onQa } = {}) {
 
   const director = useSceneDirector(contract.script, { start: entryBeat(scene), gate });
   useStoryTransition(scene, director, onEnter);
+  const setManualControls = useContext(ManualControls);
+  useEffect(() => {
+    if (!setManualControls) return;
+    setManualControls({ next: director.next, canNext: director.canNext });
+    return () => setManualControls(null);
+  }, [setManualControls, director.next, director.canNext]);
   useMotionFreeze(stageRef, !director.playing);
 
   /* Space pauses the film — but never hijacks a focused control */

@@ -113,7 +113,7 @@ const INTRO = {
 };
 const NO_ANSWER = { pick: null, attempt: 0, swapped: false };
 
-function IntroSequence({ scene, focusMode, onAdvance }) {
+function IntroSequence({ scene, focusMode, onSolved, onAdvance }) {
   useInputModality();
   const [answers, setAnswers] = useState({ 2: NO_ANSWER, 3: NO_ANSWER });
   const [seen, setSeen] = useState([]);                 /* the class's swaps revealed so far */
@@ -133,7 +133,7 @@ function IntroSequence({ scene, focusMode, onAdvance }) {
 
   const pick = id => {
     setAns(n, a => ({ ...a, pick: id, attempt: a.attempt + 1 }));
-    if (content.choices.find(c => c.id === id).correct) director.goTo('s' + n + '-solved');
+    if (content.choices.find(c => c.id === id).correct) { director.goTo('s' + n + '-solved'); if (onSolved) onSolved(n - 1); }
   };
   const replay = () => { setAns(n, NO_ANSWER); setSeen([]); director.reset(FIRST[n]); };
   const reveal = id => setSeen(s => (s.includes(id) ? s : [...s, id]));

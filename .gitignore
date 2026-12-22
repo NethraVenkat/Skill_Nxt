@@ -23,3 +23,15 @@ coverage/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local deployment metadata
+.vercel/
+
+# Local AI tooling and generated working files
+.claude/
+.codex/
+.agents/
+AGENTS.md
+CLAUDE.md
+tmp/
+output/

@@ -2,7 +2,7 @@ import React, { memo } from 'react';
 import A from '../assets/index';
 import { I } from '../components/icons';
 import { Coin, Robot, Rupi } from '../data/characterData';
-import { ICON_CX, ICON_CY, PLACES, PLACE_LINE, SIGN_X, SIGN_Y, pct } from '../data/lessonData';
+import { ICON_CX, ICON_CY, PLACES, SIGN_X, SIGN_Y, pct } from '../data/lessonData';
 import { ICON_R } from '../data/lessonData';
 /* ════════ world/Scene01 ════════ */
 const MOTES = [
@@ -105,7 +105,6 @@ const Bubble = memo(({ beat }) => (
 function Scene01({ hot, onPick, attract, beat, finale }) {
   return (
     <React.Fragment>
-    <img className="s2back" src={A.BG} alt="" aria-hidden="true" draggable="false"/>
     <div className="plate">
       <img className="bgimg" src={A.BG} alt="" draggable="false"/>
 
@@ -191,7 +190,6 @@ function Scene01({ hot, onPick, attract, beat, finale }) {
         );
       })}
 
-      {hot && <div className="caption"><b>{PLACE_LINE[hot]}</b></div>}
 
       {finale && (
         <div className="burst" style={{ left:pct(850,"x"), top:pct(580,"y") }}>

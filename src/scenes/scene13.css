@@ -90,7 +90,7 @@
 /* the question: plain printed text on the table, not a panel */
 .c13-q{margin:0;text-align:center;color:#FFF3D6;font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.05;
   font-size:clamp(17px,1.9cqw,27px);text-shadow:0 2px 0 rgba(40,18,4,.85);animation:c13Print .5s ease both}
-.c13-q small{display:flex;align-items:center;justify-content:center;gap:.7em;margin-bottom:.25em;font-size:.5em;letter-spacing:.2em;
+.c13-q small{display:flex;align-items:center;justify-content:center;gap:.7em;margin-bottom:.25em;font-size:max(15px,.5em);letter-spacing:.2em;
   text-transform:uppercase;color:#F2D58E}
 @keyframes c13Print{from{opacity:0}to{opacity:1}}
 .c13-tags{display:flex;gap:clamp(12px,2.2cqw,32px);animation:c13Rise .55s cubic-bezier(.2,.9,.3,1.15) both}

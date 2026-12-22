@@ -65,7 +65,7 @@ const STAGE = {
     cams: {
       establish: frame('WIDE', { x: 50, y: 50 }, { dur: 1600 }),
       notice:    frame('MEDIUM', { x: 66, y: 40 }, { s: 1.12, dur: 1500 }),
-      point:     frame('TRACK', { x: 56, y: 50 }, { s: 1.1, dur: 2200 }),
+      point:     frame('TRACK', { x: 50, y: 50 }, { s: 1.02, dur: 2200 }),   /* every note stays in frame */
       travel:    frame('PUSH_IN', { x: 50, y: 62 }, { s: 1.08, dur: 2600 }),
     },
   },
