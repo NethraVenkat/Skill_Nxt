@@ -1,0 +1,125 @@
+/* Fit the shared navigation and its quote without a second scroll area. */
+.app-shell .sidebar {
+  display: grid;
+  grid-template-rows: 40px minmax(0, 1fr) auto;
+  gap: 14px;
+  padding: 16px 18px;
+  overflow: visible;
+}
+.app-shell .sidebar > .brand {
+  margin: 0;
+  min-width: 0;
+  align-self: center;
+}
+.app-shell .sidebar > nav {
+  display: grid;
+  grid-template-rows: repeat(10, minmax(0, 1fr));
+  gap: 4px;
+  min-height: 0;
+  height: 100%;
+  max-height: 520px;
+  align-self: start;
+}
+.app-shell .sidebar .nav-item {
+  min-height: 0;
+  height: 100%;
+  padding: 6px 12px;
+  line-height: 1.25;
+}
+.sidebar-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid #c3a45d7a;
+  border-radius: 17px;
+  background: linear-gradient(120deg, #b4a4541f, #9993550d);
+}
+.sidebar-quote .eyebrow {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: #edca75;
+}
+.sidebar-quote p {
+  margin: 7px 0 0;
+  color: #eee6d6;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.app-shell:not(.page-hq) .page {
+  padding-top: 18px;
+}
+.app-shell .venture-context {
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+}
+.app-shell .venture-context-heading {
+  margin-bottom: 10px;
+}
+.app-shell .page-title {
+  margin-bottom: 20px;
+}
+.app-shell .subnav {
+  margin-bottom: 18px;
+}
+@media (max-height: 700px) {
+  .app-shell .sidebar {
+    gap: 10px;
+    padding: 12px 16px;
+  }
+  .app-shell .sidebar .nav-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .app-shell .sidebar .nav-item {
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+  .sidebar-quote {
+    padding: 10px 12px;
+  }
+  .sidebar-quote p {
+    font-size: 12px;
+  }
+}
+@media (max-height: 500px) {
+  .app-shell .sidebar {
+    grid-template-rows: 34px minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 10px 14px;
+  }
+  .app-shell .sidebar > nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .app-shell .sidebar .nav-item {
+    font-size: 11px;
+    padding: 4px 5px;
+    gap: 7px;
+  }
+  .app-shell .sidebar .nav-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .app-shell .sidebar .nav-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+  .sidebar-quote {
+    padding: 7px 10px;
+    border-radius: 12px;
+  }
+  .sidebar-quote .eyebrow {
+    font-size: 8px;
+  }
+  .sidebar-quote p {
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
+@media print {
+  .sidebar-quote {
+    display: none;
+  }
+}

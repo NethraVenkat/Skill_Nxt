@@ -1,0 +1,475 @@
+/* The supplied homepage reference, rendered as working UI over real artwork. */
+.scene-bg--home .scene-shade {
+  background:
+    linear-gradient(
+      90deg,
+      #02080dd1 0%,
+      #02080d9c 27%,
+      #02080d29 54%,
+      #02080d0a 78%
+    ),
+    linear-gradient(0deg, #04090e80, transparent 35%);
+}
+.scene-bg--home .scene-route {
+  display: none;
+}
+.scene-bg--home .scene-plate {
+  object-position: 65% 50%;
+  filter: none;
+}
+.landing {
+  padding: clamp(16px, 2.6svh, 26px) clamp(24px, 3.4vw, 68px) 18px;
+}
+.landing-nav > .brand {
+  padding: 10px 18px;
+  border-radius: 17px;
+  border-color: #9baec36e;
+  background: #0b1a27b8;
+}
+.landing-nav .brand-icon {
+  width: 40px;
+  height: 40px;
+}
+.landing-nav .brand strong {
+  font-size: 12px;
+  color: #f0c57f;
+  letter-spacing: 0.14em;
+}
+.landing-nav .brand small {
+  font-size: 12px;
+}
+.landing-wordbook {
+  font-size: 16px;
+  padding: 10px 18px;
+  background: #2030449e;
+}
+.landing-observatory {
+  margin-top: clamp(16px, 3svh, 27px);
+  font-size: clamp(10px, 0.8vw, 14px);
+  color: #eee3ce;
+}
+.landing-content {
+  grid-template-columns: 44% 56%;
+  gap: 0;
+}
+.landing-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 760px;
+  padding: 10px 0;
+}
+.landing-kicker {
+  font-size: clamp(10px, 0.9vw, 16px);
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+}
+.landing h1 {
+  font-size: clamp(64px, min(7.2vw, 15svh), 140px);
+  line-height: 0.88;
+  margin: 14px 0 20px;
+}
+.landing-description {
+  max-width: 760px;
+  font-size: clamp(16px, 1.35vw, 25px);
+  line-height: 1.55;
+  margin-bottom: 24px;
+}
+.landing .actions {
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.landing .actions .primary {
+  min-height: clamp(48px, 7svh, 66px);
+  font-size: clamp(16px, 1.2vw, 23px);
+  padding: 14px 28px;
+  border-radius: 18px;
+}
+.landing .actions .ghost {
+  font-size: clamp(13px, 0.95vw, 18px);
+}
+.landing-benefits {
+  font-size: clamp(10px, 0.85vw, 15px);
+  gap: 24px;
+  margin-top: 20px;
+}
+.landing .observatory {
+  position: relative;
+  z-index: 1;
+}
+.landing .nova-figure {
+  left: -5.5vw;
+  right: -3vw;
+  bottom: -8px;
+  width: auto;
+  height: min(70svh, 700px);
+  max-height: none;
+  filter: drop-shadow(0 15px 22px #0008);
+  pointer-events: none;
+}
+.landing .nova-quote {
+  z-index: 3;
+  right: 0;
+  bottom: 12%;
+  width: clamp(180px, 14vw, 260px);
+  max-width: none;
+  padding: 20px;
+  background: #0d1926eb;
+  border-color: #b7bfc448;
+}
+.landing .nova-quote .eyebrow {
+  font-size: clamp(10px, 0.8vw, 14px);
+  color: #edbf75;
+}
+.landing .nova-quote p {
+  font-size: clamp(17px, 1.15vw, 22px);
+  line-height: 1.25;
+  margin-top: 12px;
+}
+.landing .nova-quote::after {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: #eec981;
+  margin-top: 14px;
+}
+.landing-journey {
+  position: relative;
+  z-index: 3;
+  padding: 16px 20px;
+  margin-top: 14px;
+  background: #0c1926e6;
+  border-color: #a4b2c45c;
+  border-radius: 22px;
+}
+.landing-journey > div {
+  gap: 12px;
+  min-width: 0;
+}
+.landing-journey > div > span {
+  font-size: clamp(22px, 1.7vw, 32px);
+}
+.landing-journey strong {
+  font-size: clamp(13px, 1.1vw, 20px);
+}
+.landing-journey small {
+  font-size: clamp(10px, 0.8vw, 14px);
+}
+@media (min-width: 768px) and (max-width: 1150px) {
+  .landing-content {
+    grid-template-columns: 49% 51%;
+  }
+  .landing-description {
+    font-size: 16px;
+  }
+  .landing .nova-figure {
+    left: -10vw;
+    right: -5vw;
+    height: 68svh;
+  }
+  .landing .nova-quote {
+    width: 170px;
+    padding: 14px;
+    bottom: 7%;
+  }
+  .landing .nova-quote p {
+    font-size: 18px;
+  }
+  .landing .actions {
+    gap: 14px;
+  }
+  .landing .actions .primary {
+    padding: 12px 18px;
+    font-size: 15px;
+  }
+  .landing-benefits {
+    font-size: 9px;
+    gap: 12px;
+  }
+}
+@media (max-width: 767px) {
+  .landing {
+    padding: 16px 6% 14px;
+  }
+  .landing-nav > .brand {
+    padding: 7px 10px;
+    gap: 8px;
+    border-radius: 12px;
+  }
+  .landing-nav .brand-icon {
+    width: 28px;
+    height: 28px;
+  }
+  .landing-nav .brand strong,
+  .landing-nav .brand small {
+    font-size: 9px;
+  }
+  .landing-wordbook {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+  .landing-observatory {
+    margin-top: 16px;
+    font-size: 9px;
+  }
+  .landing-content {
+    grid-template-columns: 1fr;
+  }
+  .landing-copy {
+    padding: 8px 0;
+  }
+  .landing h1 {
+    font-size: clamp(60px, min(17vw, 12svh), 98px);
+    margin: 10px 0 16px;
+  }
+  .landing-kicker {
+    font-size: 9px;
+    margin-bottom: 8px;
+  }
+  .landing-description {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+  .landing .actions {
+    gap: 14px;
+  }
+  .landing .actions .primary {
+    min-height: 44px;
+    font-size: 14px;
+    padding: 11px 16px;
+    border-radius: 13px;
+  }
+  .landing .actions .ghost {
+    font-size: 12px;
+  }
+  .landing-benefits {
+    font-size: 8px;
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .landing .observatory {
+    display: none;
+  }
+  .landing-journey {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 12px;
+    gap: 10px;
+    margin-top: 10px;
+    border-radius: 16px;
+  }
+  .landing-journey > div {
+    gap: 8px;
+  }
+  .landing-journey > div > span {
+    font-size: 21px;
+  }
+  .landing-journey strong {
+    font-size: 12px;
+  }
+  .landing-journey small {
+    font-size: 9px;
+  }
+}
+@media (max-height: 700px) and (min-width: 768px) {
+  .landing {
+    padding-top: 14px;
+    padding-bottom: 14px;
+  }
+  .landing-nav .brand-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .landing-nav > .brand {
+    padding: 7px 12px;
+  }
+  .landing-observatory {
+    margin-top: 12px;
+    font-size: 10px;
+  }
+  .landing-kicker {
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+  .landing h1 {
+    font-size: clamp(56px, min(7.2vw, 13svh), 100px);
+    margin: 8px 0 14px;
+  }
+  .landing-description {
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .landing .actions .primary {
+    min-height: 44px;
+    font-size: 15px;
+    padding: 10px 18px;
+  }
+  .landing-benefits {
+    font-size: 9px;
+    margin-top: 12px;
+    gap: 14px;
+  }
+  .landing .nova-figure {
+    height: 70svh;
+  }
+  .landing .nova-quote {
+    padding: 14px;
+    bottom: 7%;
+  }
+  .landing .nova-quote p {
+    font-size: 18px;
+  }
+  .landing-journey {
+    padding: 12px 16px;
+    margin-top: 10px;
+  }
+}
+@media (max-height: 680px) and (max-width: 767px) {
+  .landing {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .landing-observatory {
+    margin-top: 10px;
+  }
+  .landing h1 {
+    font-size: clamp(52px, 10svh, 68px);
+    margin: 8px 0 12px;
+  }
+  .landing-description {
+    font-size: 13px;
+    margin-bottom: 12px;
+  }
+  .landing .actions .primary {
+    font-size: 12px;
+    min-height: 40px;
+  }
+  .landing .actions .ghost {
+    font-size: 10px;
+  }
+  .landing-benefits {
+    margin-top: 10px;
+    gap: 9px;
+    font-size: 7px;
+  }
+  .landing-journey {
+    padding: 10px;
+    gap: 8px;
+  }
+}
+@media (max-height: 600px) and (max-width: 767px) {
+  .landing .actions {
+    gap: 10px;
+  }
+  .landing .actions .primary {
+    font-size: 11px;
+    padding: 9px 12px;
+    min-height: 38px;
+  }
+  .landing .actions .primary svg {
+    width: 18px;
+    height: 18px;
+  }
+  .landing .actions .ghost {
+    font-size: 10px;
+    min-height: 28px;
+  }
+  .landing-description {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+}
+@media (max-height: 450px) {
+  .landing {
+    padding: 10px 5%;
+    grid-template-rows: 36px 20px minmax(0, 1fr) 54px;
+  }
+  .landing-nav > .brand {
+    padding: 5px 10px;
+  }
+  .landing-nav .brand-icon {
+    width: 25px;
+    height: 25px;
+  }
+  .landing-nav .brand strong,
+  .landing-nav .brand small {
+    font-size: 8px;
+  }
+  .landing-wordbook {
+    font-size: 10px;
+    padding: 6px 10px;
+  }
+  .landing-observatory {
+    margin-top: 6px;
+    font-size: 8px;
+  }
+  .landing-content {
+    grid-template-columns: 1fr;
+  }
+  .landing-copy {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 0 22px;
+    padding: 4px 0;
+  }
+  .landing-kicker {
+    display: none;
+  }
+  .landing h1 {
+    font-size: clamp(40px, 14svh, 62px);
+    margin: 0;
+    grid-column: 1;
+    grid-row: 1/4;
+  }
+  .landing-description {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 0;
+  }
+  .landing .actions {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  .landing .actions .primary {
+    font-size: 11px;
+    min-height: 34px;
+    padding: 7px 12px;
+  }
+  .landing .actions .ghost {
+    font-size: 10px;
+    min-height: 25px;
+  }
+  .landing-benefits {
+    grid-column: 2;
+    grid-row: 3;
+    font-size: 7px;
+    margin-top: 8px;
+    gap: 9px;
+  }
+  .landing .observatory {
+    display: none;
+  }
+  .landing-journey {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px 10px;
+    margin: 0;
+  }
+  .landing-journey > div {
+    gap: 6px;
+  }
+  .landing-journey > div > span {
+    font-size: 17px;
+  }
+  .landing-journey strong {
+    font-size: 10px;
+  }
+  .landing-journey small {
+    font-size: 8px;
+  }
+}

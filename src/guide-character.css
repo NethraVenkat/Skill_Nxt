@@ -1,0 +1,52 @@
+/* Direct display of the supplied transparent artwork; no silhouette mask. */
+.nova-avatar img.guide-character-avatar {
+  width: 357.647059%;
+  height: auto;
+  max-width: none;
+  left: -97.058824%;
+  top: 0;
+  transform: none;
+  object-fit: initial;
+}
+.guide-character-crop {
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.guide-character-crop > img {
+  display: block;
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+.guide-character-crop--hero {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.guide-character-crop--hero > img {
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: contain;
+  object-position: left bottom;
+}
+.nova-figure > .guide-character-crop--hero {
+  position: absolute;
+  inset: 0;
+}
+.hq-nova-art {
+  background: #15202b;
+  overflow: hidden;
+  border: 1px solid #ecc08080;
+}
+.guide-character-crop--portrait {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.guide-character-crop--portrait > img {
+  width: 202.666667%;
+  left: -41.666667%;
+  top: 7.9%;
+}

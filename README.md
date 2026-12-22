@@ -1,66 +1,67 @@
-# VentureCraft
+# VentureCraft — React JS
 
-VentureCraft is a free, open learning platform where anyone can learn how startups work by running a pretend company. No login or sign-up is needed — progress is saved on the learner's device and can be downloaded as a file.
+A React JS implementation of the supplied VentureCraft deployment with the requested functional fixes and a single-screen homepage. The original repository was not present, so the application is implemented locally while preserving the deployment's actual public artwork, bundled fonts, visual tokens, route-specific scenes, original nine lessons, and page layout patterns. The supplied blueprint PDF is preserved.
 
-**Look and feel:** the original cinematic artwork backgrounds (observatory, studio, laboratory, validation, arena) with bright, colourful glass cards on top. Every lesson is written in simple words with everyday Indian examples, Nova as a friendly guide, and a Word Book that explains every business word.
+## Run
 
-## Local setup
-
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Copy the environment template if you are working on the optional Supabase/admin integrations:
-   ```bash
-   cp .env.example .env.local
-   ```
-3. Fill in the optional values from Supabase and your local Vercel/site settings.
-4. Run the app:
-   ```bash
-   npm run dev
-   ```
-
-## Environment variables
-
-```bash
-NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```sh
+npm install
+npm run dev
 ```
 
-## Common commands
+Open the local URL printed by Vite. Node.js 22.12+ or 24 is supported.
 
-```bash
+```sh
+npm test
 npm run build
-npm run lint
-npm run typecheck
-npm run test
-npm run test:e2e
+npm run preview
 ```
 
-## Database migrations
+## Implemented
 
-```bash
-npx supabase db push --include-all
-```
+- A single-screen landing page, including compact mobile and landscape layouts.
+- Compact shared navigation with a motivational quote on every application page, reduced top spacing, and slightly more visible page artwork. See [control audit](docs/control-audit.md) for verification scope.
+- Venture HQ styled after the approved image: dim observatory artwork, Nova, interactive module checkpoints, next lesson, and three live company/progress stats. See [design and asset notes](docs/hq-design.md).
+- All original linked route patterns and nine complete modules with 27 seven-screen lessons.
+- Nine unit outcomes with worked examples and startup-plan drafts that save to Passport; shared startup-idea editing and nearby workspace links.
+- Custom product/cost/demand inputs, editable problem names and customer groups, and saved lab summaries in Passport. Planning assumptions do not create ledger rewards.
+- Additional examples across units, labs, missions, practice tools, simulator, Passport, cohort, Demo Day, and every glossary term; stronger answer/result contrast.
+- Cash and Runway explanations use native top-layer popovers with viewport-aware positioning, wrapped text, outside-click dismissal, and Escape support.
+- One persistent company ledger shared by dashboard, header, lesson results, and simulator. Revisiting decisions cannot duplicate their effect.
+- Nine mission workspaces with draft saving, evidence text, optional image/PDF attachments, reflection, self-reported completion, and badges.
+- Seven saved, interactive labs and three practice tools.
+- Leaky Funnel has proportional stage bars, stage-specific experiments, saved baseline comparisons, and an experiment plan. Idea Map has guided sections, missing-answer navigation, a draft pitch preview, copying, and JSON export.
+- Word Book has category/search filters, saved words, persistent understood marks, revealable flashcards, and a feedback quiz with a session score.
+- Passport and Demo Day readiness calculated from actual progress, rather than example scores.
+- Cohort invitation links, founder-card snapshots, peer-feedback import/export, and manually recorded peers.
+- Demo scheduling, edit/completion controls, and downloadable calendar invites.
+- Progress backup, validated import with replacement confirmation, name changes, and confirmed reset.
+- Searchable glossary, keyboard-accessible term explanations, mobile navigation, and printable passport.
 
-## Deployment
+## Storage and collaboration
 
-This app is prepared for Vercel deployment. Use the environment values above in the project settings and deploy from the repository root.
+There is no remote backend, account service, or database requirement. Data saves to browser localStorage under `venturecraft:v1`; tabs on the same origin receive storage updates. Download progress backups to move between devices. The final JSON backup includes mission evidence and attachments; keep it private.
 
-## Open learning model
+Cohort links exchange **snapshots**, not live shared rooms. Only a founder's name, idea, and readiness are included in a founder card/invitation. Peers exchange updates and reviews by importing files. Demo calendar files can be shared in a normal calendar application. Automatic email sending, cloud evidence upload, and online meeting hosting would require backend services and credentials.
 
-Learners enter through `/onboarding` and can use every learning route without an account. Their name, venture idea, lesson progress, simulator state, lab results, reflections, mission drafts, badges, streak, and company state are stored in the versioned `venturecraft:v1` local progress store. The learner menu includes JSON download/upload, name editing, progress reset, and a colourful dark-mode option.
+Attachments accept PNG, JPEG, WebP, and PDF, limited to 400 KB each, five files and 1.2 MB per mission. Browser storage limits vary; a save failure is shown visibly, and the in-memory journey can still be backed up. Evidence completion is self-reported and is not represented as mentor verification.
 
-## Where things live
+## Structure
 
-- `components/scene-background.tsx` — the cinematic artwork backgrounds (and which page uses which picture).
-- `app/globals.css` — colours, glass cards, the coloured learning boxes, confetti.
-- `content/lessons/*.ts` — the lessons. Each screen can have `nova`, `simple` ("In simple words"), `example`, `remember` and `learned`. Wrap a business word as `[[runway]]` or `[[runway|how long your money lasts]]` to show a tooltip.
-- `lib/glossary.ts` — the Word Book (simple meanings + examples).
-- `lib/modules.ts` — the 9 modules, their simple descriptions and colours.
+- `src/data.js`: modules, lessons, mission requirements, glossary, and practice content.
+- `src/original-lessons.js`: the nine existing lessons preserved from the supplied deployment; their stories, choices, effects, quizzes, and summaries take precedence over new-course defaults.
+- `src/engine.js`: state transitions, company calculations, completion, import validation, and sharing.
+- `src/store.jsx`: persistent React state and cross-tab updates.
+- `src/App.jsx`: landing, onboarding, layout, profile tools, and dashboard.
+- `src/Learning.jsx`: curriculum, lessons, missions, simulator, passport, glossary.
+- `src/Labs.jsx`: seven interactive business labs.
+- `src/Community.jsx`: Arena, cohort records, and Demo Day.
+- `src/styles.css`: responsive site styles and print layout.
+- `src/original-theme.css`: the original site's fonts, colours, glass panels, typography, navigation, and cinematic single-screen hero.
+- `src/SceneBackground.jsx`: original scene selection and restrained pointer parallax, respecting reduced-motion preferences.
+- `public/art` and `public/fonts`: original public assets from the website supplied by the user, served locally without hotlinking or Google Fonts requests.
+- `tests/engine.test.js`: meaningful state/progress regression checks.
 
-## Writing rules for new content
+## Deploy
 
-Short sentences. Everyday words. An Indian example first (chai stall, canteen, tuition, tiffin), then the idea. Explain every business word the first time, and end each lesson with one "Remember this" line.
+Build command: `npm run build`. Output directory: `dist`. `vercel.json` includes the SPA fallback so direct links to lessons and other pages work after deployment. Deployment is not automatic.
