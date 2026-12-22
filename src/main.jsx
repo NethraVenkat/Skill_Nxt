@@ -9,6 +9,8 @@ import { RoboForge } from './roboforge.jsx';
 import { RobotFlow } from './robot-flow.jsx';
 import { RobotParts } from './parts.jsx';
 import { Overview } from './overview.jsx';
+import { Home } from './home.jsx';
+import { CurriculumMap } from './curriculum-map.jsx';
 import './style.css';
 import './studio.css';
 import './curriculum.css';
@@ -16,6 +18,9 @@ import './challenge-match.css';
 import {MyProgress,EvidenceNotebook} from './my-work.jsx';
 import './navigation.css';
 import './typography.css';
+import './overview.css';
+import './home.css';
+import './curriculum-map.css';
 
 const artwork = import.meta.glob('../art/*.webp', { eager: true, import: 'default', query: '?inline' });
 
@@ -83,6 +88,7 @@ function useSaved(key, fallback) {
 
 function route() {
   let [destination, detail] = location.hash.slice(1).split('/');
+  if (!destination || destination === 'home') return ['home'];
   if (destination === 'playground') destination = 'roboforge';
   if (chapters.some(([id]) => id === destination) && destination !== 'lab') return ['curriculum', destination];
   return destinations.some(([id]) => id === destination) ? [destination, detail] : ['overview'];
@@ -102,18 +108,9 @@ function legacyReadings() {
   });
 }
 
-function Course({ detail, prediction, setPrediction, completed, complete, Art, readings, workbench }) {
+function Course({ detail, prediction, setPrediction, completed, complete, Art, readings, workbench, resume }) {
   const index = chapters.findIndex(([id]) => id === detail);
-  if (index < 0) return <div className="course-map">
-    <p className="kicker">Grade 7 · Module 4 · Class 1</p>
-    <h2>How Computers See and Hear</h2>
-    <p>Follow three signals from the workshop into Robo’s computer.</p>
-    <div className="course-stops">{chapters.map(([id,title,description], i) =>
-      <a className="course-stop" key={id} href={'#curriculum/' + id}>
-        <span className="stop-number">{completed.includes(id) ? '✓' : String(i + 1).padStart(2, '0')}</span>
-        <strong>{title}</strong><small>{description}</small><span aria-hidden="true">↗</span>
-      </a>)}</div>
-  </div>;
+  if (index < 0) return <CurriculumMap chapters={chapters} completed={completed} resume={resume} />;
   const [id, title] = chapters[index];
   const sceneNav = <nav className="part-tabs scene-tabs" aria-label="Class scenes">{chapters.map(([slug,label],i)=><a href={'#curriculum/'+slug} key={slug} title={label} aria-label={label} aria-current={slug===id?'page':undefined}>{i+1}</a>)}</nav>;
   const top = <div className="curriculum-top"><a className="back-link" href="#curriculum">← Course map</a>{sceneNav}</div>;
@@ -182,14 +179,15 @@ function App() {
   function updateNotes(next) {
     return saveNotes(next.conclusion === notes.conclusion ? next : {...next, conclusionUpdatedAt: Date.now()});
   }
+  if (page === 'home') return <Home />;
   const title = destinations.find(([id]) => id === page)[1];
   const isScene = page === 'curriculum' && chapters.some(([id]) => id === detail);
   const workbench = <Workbench Art={Art} readings={readings} saveReadings={saveReadings} conclusion={notes.conclusion ?? ''} saveConclusion={value=>updateNotes({...notes,conclusion:value})} />;
   return <div className="studio" data-page={page}>
     <a className="skip" href="#content" onClick={event => { event.preventDefault(); document.getElementById('content').focus(); }}>Skip to content</a>
-    <header className="mobile-bar"><a href="#overview">⚙ Robo’s Lab</a><button aria-expanded={menu} aria-controls="studio-nav" onClick={() => setMenu(!menu)}>Menu</button></header>
+    <header className="mobile-bar"><a href="#home">⚙ Robo’s Lab</a><button aria-expanded={menu} aria-controls="studio-nav" onClick={() => setMenu(!menu)}>Menu</button></header>
     <aside className={menu ? 'sidebar is-open' : 'sidebar'} id="studio-nav">
-      <a className="studio-brand" href="#overview"><span aria-hidden="true">⚙</span> Robo’s Lab</a>
+      <a className="studio-brand" href="#home"><span aria-hidden="true">⚙</span> Robo’s Lab</a>
       <nav aria-label="Workshop">
         {groups.map(([group, links]) => <section key={group}><h2>{group}</h2>{links.map(([id,label,icon]) =>
           <a key={id} href={'#' + id} aria-current={id === page ? 'page' : undefined} onClick={() => setMenu(false)}><span aria-hidden="true">{icon}</span>{label}</a>
@@ -197,11 +195,11 @@ function App() {
       </nav>
     </aside>
     <main id="content" tabIndex={-1} className="studio-main">
-      {page !== 'overview' && page !== 'how' && page !== 'gallery' && page !== 'roboforge' && page !== 'challenges' && page !== 'progress' && page !== 'notebook' && !isScene && <h1>{title}</h1>}
+      {page !== 'overview' && page !== 'curriculum' && page !== 'how' && page !== 'gallery' && page !== 'roboforge' && page !== 'challenges' && page !== 'progress' && page !== 'notebook' && !isScene && <h1>{title}</h1>}
       <div className="page-body" key={page}>
         {page === 'overview' && <Overview Art={Art} chapters={chapters} completed={completed} resume={resume}
           started={started || Boolean(prediction) || completed.length > 0 || resume !== 'mystery'} readings={readings} notes={notes} />}
-        {page === 'curriculum' && <Course Art={Art} detail={detail} prediction={prediction} setPrediction={choose} completed={completed} complete={complete} readings={readings} workbench={workbench} />}
+        {page === 'curriculum' && <Course Art={Art} detail={detail} prediction={prediction} setPrediction={choose} completed={completed} complete={complete} readings={readings} workbench={workbench} resume={resume} />}
         {page === 'how' && <RobotFlow />}
         {page === 'parts' && <RobotParts detail={detail} Art={Art} PixelPicture={PixelPicture} />}
         {page === 'theater' && <SignalTheater />}

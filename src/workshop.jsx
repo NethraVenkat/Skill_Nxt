@@ -88,7 +88,6 @@ export function Playground({ detail, Art }) {
     </div>
   </div>;
 }
-
 export { Challenges } from './challenges.jsx';
 
 const evidenceTabs=[['prediction','Prediction'],['motion','Motion readings'],['conclusion','Lab conclusion'],['gallery','Robot trials'],['challenges','Challenge missions']];
