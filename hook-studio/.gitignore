@@ -1,0 +1,9 @@
+node_modules
+dist
+*.tar.gz
+test-results
+playwright-report
+.env
+.env.*
+.vercel/
+design/hook-studio-generated-webpages.zip

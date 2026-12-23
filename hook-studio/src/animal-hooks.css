@@ -1,0 +1,267 @@
+@media screen {
+  .app[data-activity='2'] .lesson-main {
+    background: linear-gradient(#0a1c1530 0 18%, #38201855 27% 86%, #08281f 97%),
+      url('/art/separated/backdrop.webp') center top / cover no-repeat #09251d;
+    padding: 9px clamp(14px, 1.65vw, 28px) 16px;
+  }
+  .app[data-activity='2'] .class-flow { display: none; }
+  .app[data-activity='2'] .activity-body { width: 100%; max-width: none; }
+  .app[data-activity='2'] .activity .activity-heading {
+    position: relative;
+    min-height: clamp(145px, 13vw, 210px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 12px 31% 14px 1.6%;
+    overflow: visible;
+    isolation: isolate;
+  }
+  .app[data-activity='2'] .activity .activity-heading h1 {
+    margin: 0;
+    font: 700 clamp(31px, 3.55vw, 59px)/1.05 Georgia, serif;
+    text-align: left;
+    text-wrap: balance;
+    letter-spacing: -.035em;
+    color: #fff0ca;
+    text-shadow: 0 3px 8px #000c;
+  }
+  .app[data-activity='2'] .activity .activity-heading > p {
+    display: block;
+    margin: 13px auto 0;
+    padding: 7px clamp(14px, 1.7vw, 27px);
+    color: #193b23;
+    background: linear-gradient(#ecf3c8, #becf91);
+    border: 1px solid #f1edba;
+    border-radius: 999px;
+    font: 700 clamp(18px, 2.2vw, 32px)/1.12 Georgia, serif;
+    text-align: center;
+  }
+  .animal-header-art {
+    position: absolute;
+    z-index: -1;
+    right: 5%;
+    bottom: -8px;
+    width: 43%;
+    height: calc(100% + 12px);
+    object-fit: fill;
+    object-position: right bottom;
+    pointer-events: none;
+  }
+  .app[data-activity='2'] .lesson-topline { z-index: 3; }
+
+  .animal-lesson { color: #382418; }
+  .animal-hook-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: clamp(8px, 1vw, 15px);
+    padding: 12px 0 6px;
+    border-top: 4px solid #9b6340;
+    background: repeating-linear-gradient(1deg, #3c211811 0 3px, transparent 4px 9px),
+      linear-gradient(#76482f, #613920 45%, #462819);
+    box-shadow: 0 -5px 0 #4a2b19;
+  }
+  .animal-hook-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    width: 100%;
+    padding: clamp(7px, 1.2vw, 16px);
+    border: 4px double #ba8a50;
+    border-radius: 17px;
+    background: radial-gradient(ellipse at center, #fff5dc, #f3dfb5 74%, #e4c48e);
+    color: #382418;
+    box-shadow: inset 0 0 12px #92603133, 0 4px 8px #1d0d0888;
+    text-align: center;
+  }
+  .animal-hook-card::before, .animal-hook-card::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 24%, #fdf2b8, #a37331 75%);
+    box-shadow: 0 1px 2px #653d1b88;
+  }
+  .animal-hook-card::after { left: auto; right: 6px; }
+  .animal-hook-title { font: 700 clamp(17px, 2.25vw, 36px)/1.08 Georgia, serif; }
+  .animal-hook-flourish {
+    display: block;
+    width: 55%;
+    margin: 2px auto;
+    color: #a77b38;
+    text-align: center;
+    background: linear-gradient(90deg, #b0813e 43%, transparent 43% 57%, #b0813e 57%) center / 100% 1px no-repeat;
+  }
+  .animal-hook-picture {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    border-radius: 12px;
+    background: radial-gradient(ellipse at 45% 52%, #42604b, #142c24 76%);
+  }
+  .animal-hook-card-1 .animal-hook-picture {
+    background: repeating-linear-gradient(130deg, transparent 0 32px, #71513955 34px 36px),
+      radial-gradient(ellipse at 45% 40%, #5c7353, #1b2d20 78%);
+  }
+  .animal-hook-card-2 .animal-hook-picture {
+    background: radial-gradient(ellipse at 45% 48%, #826145, #351811 82%);
+  }
+  .animal-hook-picture .animal-art {
+    position: absolute;
+    left: 50%;
+    bottom: -30%;
+    translate: -50% 0;
+    width: 94%;
+    height: 149%;
+    object-fit: contain;
+    object-position: center bottom;
+    filter: drop-shadow(0 4px 7px #0006);
+  }
+  .animal-hook-card-1 .animal-art { bottom: -9%; height: 116%; }
+  .animal-hook-mark {
+    position: absolute;
+    top: 3%;
+    right: 10%;
+    color: #ffe8a6;
+    font: 700 clamp(21px, 4.5vw, 72px)/1 Georgia, serif;
+    text-shadow: 0 2px 6px #2d240d;
+  }
+  .animal-hook-line {
+    display: grid;
+    place-items: center;
+    min-height: 2.36em;
+    margin-top: 6px;
+    font: 700 clamp(14px, 1.56vw, 25px)/1.16 Georgia, serif;
+    text-wrap: balance;
+  }
+  .animal-hook-prompt {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px solid #a87b4255;
+    font-size: clamp(12px, 1.1vw, 16px);
+  }
+  .animal-hook-feedback {
+    width: fit-content;
+    margin: 8px auto 0;
+    padding: 6px 14px;
+    border-radius: 8px;
+    color: #fff4d0;
+    background: #092f24;
+    text-align: center;
+  }
+
+  .animal-studio {
+    display: grid;
+    grid-template-columns: .84fr 1.16fr;
+    gap: 15px;
+    min-height: clamp(180px, 17vw, 275px);
+    margin-top: 12px;
+    padding: 9px clamp(12px, 1.8vw, 28px);
+    border: 5px double #bd945e;
+    border-radius: 22px;
+    background: radial-gradient(ellipse at 55% 50%, #fff6e1, #efdab0);
+    box-shadow: inset 0 0 14px #82522526, 0 5px 13px #0005;
+  }
+  .animal-studio-stage { display: grid; grid-template-rows: auto auto 1fr; align-items: center; }
+  .animal-studio-stage h2 { margin: 0; font: 700 clamp(21px, 2.4vw, 37px)/1.1 Georgia, serif; }
+  .animal-stage-trigger { display:grid; place-items:center; width:100%; }
+  .animal-studio-stage img {
+    justify-self: center;
+    width: min(97%, 455px);
+    height: clamp(112px, 12vw, 185px);
+    object-fit: contain;
+    object-position: center bottom;
+  }
+  .animal-studio-example {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    align-items: center;
+    gap: 4px;
+    padding: 0 0 6px 2%;
+    border-left: 1px solid #a87b42;
+  }
+  .animal-studio-example::after {
+    content: '';
+    position: absolute;
+    inset: auto 5% 0 3%;
+    height: 8px;
+    border-radius: 3px;
+    background: linear-gradient(#aa7046, #5b3826 48%, #3f2217);
+    box-shadow: 0 2px 3px #55362270;
+    pointer-events: none;
+  }
+  .animal-studio-dog { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; }
+  .animal-studio-books {
+    position: absolute;
+    right: 6%;
+    bottom: 6px;
+    width: 33%;
+    height: 36%;
+    object-fit: contain;
+    object-position: right bottom;
+    pointer-events: none;
+  }
+  .animal-studio-mic {
+    position: absolute;
+    bottom: 0;
+    left: 38%;
+    width: 19%;
+    height: 48%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+  .animal-example-copy { position: relative; z-index: 1; align-self: start; padding: 10px 4px 0; }
+  .animal-example-copy > span {
+    display: table;
+    padding: 4px 20px;
+    background: linear-gradient(#dfe6af,#adbf78);
+    color: #203522;
+    font: 700 clamp(14px, 1.3vw, 21px)/1 Georgia, serif;
+  }
+  .animal-example-copy button {
+    margin-top: 6px;
+    color: #382418;
+    font: 700 clamp(23px, 3.05vw, 48px)/1.05 Georgia, serif;
+    text-align: left;
+  }
+  .animal-example-copy button:hover { color: #805020; }
+  .animal-example-copy p {
+    max-width: 25ch;
+    margin: 9px 0 0;
+    padding: 6px 9px;
+    border-radius: 7px;
+    background: #fbebc5;
+    font: 600 clamp(13px, 1.22vw, 19px)/1.25 Georgia, serif;
+  }
+  .app[data-activity='2'] .lesson-footer { max-width: none; }
+  .app[data-activity='2'] .lesson-footer > span { visibility: hidden; }
+  .app[data-activity='2'] .lesson-footer > .text-button { background: #082e24; color: #fff0bb; border-color: #dcb66a; }
+  .app[data-activity='2'] .lesson-footer > .text-button::before { content: '←'; }
+  .app[data-activity='2'] .lesson-footer > .primary::after { content: '→'; }
+}
+
+@media screen and (max-width: 900px) {
+  .app[data-activity='2'] .activity .activity-heading { padding-right: 25%; }
+  .animal-header-art { right: 0; width: 39%; }
+}
+
+@media screen and (max-width: 760px) {
+  .app[data-activity='2'] .activity .activity-heading { padding: 5px 0 0; min-height: 0; align-items: center; }
+  .app[data-activity='2'] .activity .activity-heading h1 { text-align: center; }
+  .animal-header-art { position: static; width: min(78%, 330px); height: 125px; object-fit: contain; object-position: center bottom; }
+  .animal-hook-cards { grid-template-columns: minmax(0, 1fr); }
+  .animal-hook-title { font-size: clamp(22px, 6vw, 34px); }
+  .animal-hook-line { font-size: clamp(16px, 4vw, 22px); }
+  .animal-studio { grid-template-columns: minmax(0, 1fr); }
+  .animal-studio-example { min-height: 145px; border-left: 0; border-top: 1px solid #a87b42; }
+  .app[data-activity='2'] .lesson-footer > span { display: none; }
+}

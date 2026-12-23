@@ -1,0 +1,14 @@
+APPROVED NINE-PAGE WEBSITE IMPLEMENTATION
+
+Reference: the welcome screen and eight lesson designs approved on 10 December 2026, including the blue water bottle.
+
+The original module data in src/content.js remains unchanged and is protected by a SHA-256 test. The only approved wording substitution is centralized in src/opening.js: banana becomes water bottle in the opening line. This same string is used for both visible text and optional speech playback. Topics, examples, hook types, partner task, feedback, timings and final deliverable are retained.
+
+All page text, buttons, writing fields, feedback and partner controls are live HTML/React. The design images are references, not flattened replacements for interactive pages. Responsive layouts retain readable content on smaller screens.
+
+ARTWORK
+Generated with the built-in image-generation tool. Original generated PNGs are retained in design/source-art; lossless WebP versions are served from public/art.
+
+Water-bottle character prompt: extract only the approved green schoolbag with the blue water bottle in its front pocket and its round wooden stage; preserve character identity, texture and lighting; remove website UI and scenery; transparent background; no banana, no text.
+
+Approved theatre prompt: match the approved nine-page concepts with deep emerald-teal velvet, burgundy-red outer curtains and gold ties, polished walnut stage across the lower portion, warm light from upper right and books/foliage at the far corners; leave the centre empty for live UI; no text, characters or panels.

@@ -1,0 +1,148 @@
+/* The artwork is decorative. All lesson text and controls remain live. */
+.app > .immersive-welcome {
+ padding: clamp(14px,2.5vw,34px) clamp(14px,4vw,64px);
+ background:#071b18;
+ text-align:left;
+ max-width:none;
+}
+.welcome-feature {
+ position:relative;
+ isolation:isolate;
+ display:flex;
+ align-items:center;
+ min-height:clamp(480px,69vh,760px);
+ overflow:hidden;
+ border:1px solid #816a443f;
+ border-radius:24px;
+ background:#071e19;
+}
+.welcome-feature-art {
+ position:absolute;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ object-position:70% 48%;
+ z-index:-2;
+}
+.welcome-feature::after {
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ background:linear-gradient(90deg,#041611ea 0%,#041611ae 38%,#04161112 69%);
+}
+.welcome-feature-content {
+ max-width:650px;
+ padding:clamp(26px,5.8vh,76px) clamp(26px,5.8vw,88px);
+}
+.welcome-feature-label {
+ color:#e8ca86;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:.16em;
+ text-transform:uppercase;
+}
+.welcome-feature h1 {
+ margin:16px 0 18px;
+ font:500 clamp(50px,6.6vw,106px)/.96 Georgia,serif;
+ letter-spacing:-.055em;
+ color:#fff8df;
+ text-shadow:0 0 30px #040d0a90;
+}
+.welcome-feature h1 em { color:#edcb7f; font-weight:400; }
+.welcome-feature p {
+ max-width:405px;
+ margin:0 0 24px;
+ font:400 clamp(15px,1.3vw,19px)/1.65 system-ui,sans-serif;
+ color:#e2e9d8;
+}
+.welcome-mode-picker { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:15px; }
+.welcome-mode-picker button {
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ min-height:43px;
+ padding:9px 13px;
+ border:1px solid #c7c9a45c;
+ border-radius:10px;
+ background:#081f1bdc;
+ color:#eaeadd;
+ font:600 13px system-ui,sans-serif;
+}
+.welcome-mode-picker button[aria-pressed=true] { background:#29534a; border-color:#80aa9b; color:#fff; }
+.welcome-feature .start-button {
+ display:inline-flex;
+ align-items:center;
+ gap:12px;
+ min-height:53px;
+ margin:0;
+ padding:12px 19px;
+ border-radius:10px;
+ color:#17271e;
+ background:#f0cf86;
+ font:700 14px system-ui,sans-serif;
+}
+.welcome-feature .start-button:hover { background:#ffdf9a; }
+.welcome-feature-bar {
+ display:flex;
+ flex-wrap:wrap;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px 24px;
+ padding:17px 3px;
+ color:#c3d3c8;
+}
+.welcome-facts,.welcome-workspaces { display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px; }
+.welcome-facts span,.welcome-workspaces button { display:inline-flex; align-items:center; gap:7px; font:500 12px system-ui,sans-serif; }
+.welcome-workspaces button { min-height:34px; padding:0; color:#f5d68e; background:transparent; border:0; }
+.welcome-workspaces button:hover { text-decoration:underline; text-underline-offset:4px; }
+.app .activity .activity-heading {
+ background:#082923 url('/art/immersive-lesson.jpg') center 48% / cover no-repeat;
+ border:1px solid #ad915460;
+ border-radius:17px;
+ padding:clamp(20px,3vw,41px) clamp(18px,4vw,55px);
+ text-align:left;
+ isolation:isolate;
+ position:relative;
+ overflow:hidden;
+}
+.activity-heading::before {
+ content:"";
+ position:absolute;
+ z-index:-1;
+ inset:0;
+ background:linear-gradient(90deg,#041c18ed,#041c1890 70%,#041c1824);
+}
+.app .activity .activity-heading h1 {max-width:90%; margin:4px 0 10px; color:#fff0bd; }
+.app .activity .activity-heading>p {max-width:700px; margin:0; color:#faf0cf; }
+.app[data-activity='2'] .activity .activity-heading>p {
+ color:#243f34;
+ text-shadow:none;
+}
+@media(max-width:760px){
+ .welcome-feature{min-height:550px;align-items:flex-end;border-radius:18px}
+ .welcome-feature-art{object-position:76% 15%}
+ .welcome-feature::after{background:linear-gradient(0deg,#041611 2%,#041611ee 43%,#04161166 69%,#0416111a 100%)}
+ .welcome-feature-content{padding:20px}
+ .welcome-feature h1{font-size:clamp(46px,11vw,70px)}
+ .welcome-feature p{margin-bottom:14px}
+ .welcome-feature-bar{padding:13px 3px}
+ .app .activity .activity-heading{background-position:56% center;padding:20px 16px}
+ .app .activity .activity-heading>p{font-size:16px}
+}
+@media(max-width:430px){
+ .topbar .header-actions .icon-btn,.topbar .teacher-btn{width:30px;min-width:30px;height:34px;min-height:34px;padding:3px}
+ .app .topbar .brand{font-size:19px;gap:4px}
+ .topbar .brand-icon{width:28px;height:28px}
+}
+
+.app[data-activity='1'] .activity .activity-heading{background-image:url('/art/immersive-openings.jpg')}
+.app[data-activity='2'] .activity .activity-heading{background-image:url('/art/immersive-animals.jpg')}
+.app[data-activity='3'] .activity .activity-heading{background-image:url('/art/immersive-moon.jpg')}
+.app[data-activity='4'] .activity .activity-heading{background-image:url('/art/immersive-pencil.jpg')}
+.app[data-activity='5'] .activity .activity-heading{background-image:url('/art/immersive-challenge.jpg')}
+.app[data-activity='6'] .activity .activity-heading{background-image:url('/art/immersive-listener.jpg')}
+.app[data-activity='7'] .activity .activity-heading{background-image:url('/art/immersive-finale.jpg')}
+.welcome-workspaces a{color:#f5d68e;font:500 12px system-ui,sans-serif}
+.welcome-workspaces a:hover{text-decoration:underline;text-underline-offset:4px}

@@ -1,0 +1,81 @@
+@media screen {
+ .story-object-target { cursor:pointer; }
+ .story-object-target:focus-visible { outline-color:#fddf8e; outline-offset:3px; }
+
+ .mystery-bag-stage.story-object-target { border:0; background:none; }
+ .mystery-bag-stage.story-object-target:hover { transform:none; }
+ .mystery-bag-stage > .story-object-hero { object-position:center bottom; }
+ .mystery-next {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-height:32px;
+  margin:8px 0 0;
+  padding:4px 11px;
+  border:1px solid #b68a48;
+  border-radius:8px;
+  background:#0d382e;
+  color:#fff0bc;
+  font:700 13px/1.2 system-ui,sans-serif;
+  letter-spacing:.04em;
+ }
+ .mystery-next:hover { background:#185342; }
+
+ .opening-backpack.story-object-target { width:19%; height:96%; pointer-events:auto; }
+ .opening-backpack.story-object-target img {
+  position:absolute;
+  inset:0 auto 0 50%;
+  translate:-50% 0;
+  width:142%;
+  max-width:none;
+  height:100%;
+  object-fit:contain;
+  object-position:center bottom;
+  pointer-events:none;
+ }
+
+ .reference-mini-stage.story-object-target, .animal-stage-trigger.story-object-target { position:relative; }
+ .animal-stage-trigger > .animal-stage-object {
+  position:absolute;
+  inset:auto auto 10% 50%;
+  translate:-50% 0;
+  width:27%;
+  height:64%;
+  object-fit:contain;
+  object-position:center bottom;
+  pointer-events:none;
+ }
+ .story-object-switch-label {
+  position:absolute;
+  right:5px;
+  bottom:3px;
+  padding:3px 8px;
+  border:1px solid #cda753;
+  border-radius:999px;
+  background:#0c372d;
+  color:#fff1c8;
+  font:700 12px/1.15 system-ui,sans-serif;
+ }
+ .story-object-example { grid-template-columns:1fr; align-content:center; justify-items:start; }
+ .story-object-practice,
+ .animal-example-copy .story-object-practice,
+ .mystery-example-actions > .story-object-practice {
+  margin:4px 0 0;
+  padding:5px 11px;
+  border:1px solid #9c743c;
+  border-radius:8px;
+  background:#f9e8bb;
+  color:#214635;
+  font:700 13px/1.2 system-ui,sans-serif;
+ }
+ .mystery-example-actions { flex-wrap:wrap; }
+}
+@media screen and (min-width:761px) and (max-width:1020px) {
+ .opening-backpack.story-object-target { width:14%; }
+ .opening-backpack.story-object-target img { width:175%; }
+}
+@media screen and (max-width:760px) {
+ .opening-backpack.story-object-target { width:155px; height:149px; }
+ .opening-backpack.story-object-target img { width:100%; }
+}

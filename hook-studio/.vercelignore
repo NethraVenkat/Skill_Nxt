@@ -1,0 +1,8 @@
+.openai/
+design/
+tests/
+test-results/
+playwright-report/
+node_modules/
+dist/
+.git/

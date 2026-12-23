@@ -1,0 +1,12 @@
+.practice-guide{margin:24px 0;border-top:1px solid #d8c9a9;padding-top:18px}
+dialog.teacher-drawer .drawer-close{position:fixed;top:calc(var(--nav-height,72px) + 25px);right:25px;z-index:2;background:#fffef7}
+.practice-guide summary{cursor:pointer;font-weight:700;color:var(--green,#245e4a);padding:10px 0}
+.practice-track{border-top:1px solid #d8c9a9;margin-top:24px;padding-top:16px}
+.practice-rounds{padding-left:23px}.practice-rounds>li{margin:20px 0}.practice-rounds p{margin:8px 0 12px}
+.practice-check{display:flex;align-items:flex-start;gap:10px;margin:12px 0;line-height:1.5;cursor:pointer}
+.practice-check input{width:20px;height:20px;flex:0 0 20px;margin:3px 0 0;accent-color:#245e4a}
+.practice-participation{border:1px solid #d8c9a9;border-radius:12px;padding:12px;margin-top:14px}
+.practice-participation legend{font-weight:600;padding:0 5px}.practice-context{margin-bottom:20px}.practice-context p{margin:8px 0}
+.practice-context .text-button{margin-top:4px;color:#245e4a;text-shadow:none}.timer-controls:has(.practice-timer-label){position:relative}.practice-timer-label{position:absolute;right:0;top:100%;font-size:10px;font-weight:700;white-space:nowrap;line-height:1.6;letter-spacing:.04em;color:#fff0b6;background:#052d23;padding:1px 5px;border-radius:4px}
+@media(max-width:600px){.practice-rounds{padding-left:18px}}
+@media print{.practice-context,.lesson-main>.response{display:none!important}}

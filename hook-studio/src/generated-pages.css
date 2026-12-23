@@ -1,0 +1,348 @@
+/* Shared materials and compositions from the generated page designs. */
+@media screen {
+ .app {
+  --frame-gold:#ab7535;
+  --frame-light:#ffedaa;
+  --stage-green:#073128;
+  --stage-ink:#252217;
+  --parchment:radial-gradient(ellipse at 30% 0%,#fff5dc 0%,#f6e2ba 68%,#e8c894 100%);
+  --frame-shadow:inset 0 0 0 2px #fff2c8,inset 0 0 0 4px #b3854c,0 6px 16px #160e0a66;
+ }
+ .app>.topbar {
+  border-bottom:2px solid #d8b564;
+  background:linear-gradient(180deg,#061f19,#092e24);
+ }
+ .app .topbar .brand {
+  font-family:Georgia,serif;
+  letter-spacing:-.04em;
+  color:#fff2c9;
+ }
+ .topbar .brand-light {margin-left:.08em}
+ .app .topbar .teacher-btn {
+  border-color:#eec76d;
+  background:#08271f;
+ }
+ .topbar .fullscreen-button {
+  background:#0a3328;
+  border-color:#cfac5d;
+  color:#fff0bd;
+ }
+ .topbar .fullscreen-button:hover,.topbar .fullscreen-button[aria-pressed=true] {
+  background:#d7b465;
+  color:#122a22;
+ }
+ .topbar .design-mode-button[aria-pressed=true] {background:#d7b465;color:#122a22}
+ .fullscreen-notice {
+  position:absolute;
+  top:calc(100% + 8px);
+  right:12px;
+  max-width:min(300px,calc(100vw - 24px));
+  padding:8px 12px;
+  background:#fff2d1;
+  color:#243629;
+  border:1px solid #b78646;
+  border-radius:8px;
+  font-size:13px;
+ }
+
+ .app>.immersive-welcome {padding:0 0 16px;background:#0a221a}
+ .welcome-feature {
+  border:0;
+  border-radius:0;
+  min-height:clamp(510px,70vh,820px);
+  background:#0a2219;
+ }
+ .welcome-feature-art {z-index:-3}
+ .welcome-design-art {display:none}
+ .welcome-feature-content {max-width:min(56%,760px);padding-inline:clamp(32px,8vw,140px) 18px}
+ .welcome-feature-label {display:none}
+ .welcome-feature h1 {
+  font-weight:700;
+  font-size:clamp(51px,7.25vw,124px);
+  letter-spacing:-.055em;
+  line-height:.93;
+  margin:0 0 22px;
+  text-shadow:0 3px 0 #38240e,0 6px 23px #0c1209b8;
+ }
+ .welcome-feature h1 em {color:inherit;font:inherit}
+ .welcome-feature p {max-width:460px;font-weight:550;color:#f3e4c3}
+ .welcome-mode-picker {margin-bottom:20px;gap:12px}
+ .welcome-mode-picker button {
+  min-width:145px;
+  border:1px solid #d5a45f;
+  border-radius:9px;
+  padding-inline:15px;
+  color:#fff1cd;
+ }
+ .welcome-mode-picker button[aria-pressed=true] {
+  background:#244c3d;
+  border-color:#fee6a5;
+ }
+ .welcome-feature .start-button {
+  min-height:63px;
+  padding:12px 21px;
+  background:linear-gradient(#ffe9aa,#d9a747);
+  border:2px solid #f7dc92;
+  border-radius:16px;
+  box-shadow:inset 0 0 0 2px #8b502c,inset 0 0 0 4px #ffedc3,0 4px 0 #683f22,0 12px 20px #0b100983;
+  color:#2d200e;
+  font:700 clamp(15px,1.9vw,27px)/1.12 Georgia,serif;
+ }
+ .welcome-feature-bar {
+  position:relative;
+  margin:0 clamp(12px,2.5vw,44px);
+  padding:16px clamp(13px,2vw,34px);
+  border:2px solid #c99550;
+  border-radius:17px;
+  background:var(--parchment);
+  color:#29281c;
+  box-shadow:var(--frame-shadow);
+ }
+ .welcome-feature-bar .welcome-facts span {font-size:14px;font-weight:700}
+ .welcome-feature-bar .welcome-workspaces :is(a,button) {color:#193d2b;font-weight:700}
+ .app .activity .activity-heading {
+  border:1px solid #bf9452;
+  border-radius:10px;
+  box-shadow:inset 0 0 0 1px #f1d18d55,0 4px 12px #0b160e88;
+ }
+ .app .activity .activity-heading h1 {
+  max-width:94%;
+  font-size:clamp(32px,4.3vw,72px);
+  line-height:1.02;
+  letter-spacing:-.05em;
+  color:#fff0c5;
+  text-shadow:0 3px 0 #704916,0 7px 18px #0d0f0bc9;
+  text-wrap:balance;
+ }
+ .app[data-activity='3'] .activity-heading::before {background:linear-gradient(90deg,#111e39ee,#101b30a1 61%,#0c183223)}
+ .app[data-activity='5'] .activity-heading::before {background:linear-gradient(90deg,#251832ee,#261533a1 64%,#120d2924)}
+ .app[data-activity='7'] .activity-heading::before {background:linear-gradient(90deg,#32151bf2,#30171b9c 66%,#260e1824)}
+ .app:is([data-activity='4'],[data-activity='5'],[data-activity='6']) .activity .activity-heading>p {
+  color:#39301e;
+  text-shadow:none;
+ }
+ .activity :is(.mystery-text,.opening-choice,.hook-card,.detective,.pencil-grid,.challenge-workspace,.listener-workspace,.hook-sheet,.final-aside,.learning-lab) {
+  background:var(--parchment);
+  border:1px solid var(--frame-gold);
+  border-radius:14px;
+  box-shadow:var(--frame-shadow);
+  color:var(--stage-ink);
+  text-shadow:none;
+ }
+ .activity :is(.mystery-text,.opening-choice,.pencil-grid,.challenge-workspace,.listener-workspace,.final-aside) {padding:clamp(15px,2.15vw,30px)}
+ .activity :is(.mystery-text,.pencil-grid,.challenge-workspace,.listener-workspace,.final-aside) .muted {color:#514629}
+ .activity .mystery-text blockquote {
+  border:0;
+  box-shadow:none;
+  background:transparent;
+  color:#362017;
+  font:700 clamp(22px,2.7vw,43px)/1.25 Georgia,serif;
+  margin:12px 0;
+  padding:0;
+ }
+ .activity .mystery-text .mini-label,.activity .opening-choice .mini-label,.lesson-main .pencil-scene .mini-label {
+  border:1px solid #ac763a;
+  border-radius:5px;
+  background:linear-gradient(#ffedaa,#e9bc68);
+  color:#382310;
+  letter-spacing:.1em;
+ }
+ .activity .mystery-grid .object-scene {
+  border:2px solid #9d713b;
+  border-radius:14px;
+  background:radial-gradient(ellipse at 55% 48%,#7b6b3c,#102c21 63%);
+ }
+ .activity :is(.mystery-text>.primary,.opening-actions>.secondary,.share-button) {
+  background:linear-gradient(#164539,#072b22);
+  border:1px solid #f0d284;
+  box-shadow:inset 0 0 0 1px #a7773e,0 2px 0 #635338;
+  border-radius:10px;
+  color:#fff2d0;
+  text-shadow:none;
+ }
+ .activity .mystery-text .icon-btn {background:#fff3d3;color:#183d2d;border-color:#a97d3d}
+ .activity .opening-choice blockquote {font:700 clamp(19px,2.05vw,31px)/1.4 Georgia,serif;color:#2a2316}
+ .activity .hook-card>h3 {
+  background:linear-gradient(#fff0c5,#dfb060);
+  border-radius:0;
+  color:#372211;
+  font:700 clamp(17px,1.9vw,26px)/1.15 Georgia,serif;
+ }
+ .activity .hook-card .hook-line {color:#352416;font-family:Georgia,serif}
+ .activity .detective {padding:clamp(13px,1.9vw,23px)}
+ .activity .detective>blockquote {
+  background:transparent;
+  color:#3e2619;
+  border:0;
+  box-shadow:none;
+  padding:8px 0;
+  font-weight:700;
+ }
+ .activity .detective .detective-options {flex-direction:row}
+ .activity .detective-options .secondary {
+  flex:1 1 115px;
+  width:auto;
+  background:#fff3d3;
+  border:1px solid #aa7435;
+  border-radius:9px;
+  color:#263729;
+  font:700 clamp(15px,1.5vw,21px)/1.2 Georgia,serif;
+  padding:10px;
+ }
+ .activity .detective .moon-illustration {border:1px solid #a97a3c;border-radius:12px;background:#17232c}
+ .activity .detective .step-dot {color:#283c2e;background:#efdcb1;border-color:#a2753b}
+ .activity .detective .step-dot.current {background:#123e30;color:#fff4db}
+ .activity .pencil-scene {background:radial-gradient(ellipse at center,#986733,#263828 74%);border-radius:10px}
+ .activity .pencil-grid>div:last-child .field-label,
+ .activity .challenge-drafts .field-label,
+ .activity .listener-drafts .field-label {
+  padding:13px;
+  border:1px solid #ba955c;
+  border-radius:9px;
+  background:#fff1ce;
+  font-family:Georgia,serif;
+  color:#302617!important;
+ }
+ .activity .pencil-grid textarea,.activity .challenge-drafts textarea,.activity .listener-drafts textarea {
+  background:repeating-linear-gradient(to bottom,transparent 0 26px,#b58f5660 27px 28px);
+  min-height:124px;
+  line-height:28px;
+  padding:0 5px;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  resize:vertical;
+  color:#241e13;
+ }
+ .activity .challenge-drafts .field-label {font-size:clamp(16px,1.65vw,22px)!important}
+ .activity .challenge-workspace {display:grid;gap:18px}
+ .challenge-workspace h2 {
+  margin:0 0 12px;
+  font:700 clamp(21px,2.05vw,31px)/1.12 Georgia,serif;
+  color:#243528;
+ }
+ .challenge-workspace .topic-grid {margin:0 0 12px;gap:8px}
+ .challenge-workspace .topic {
+  min-height:114px;
+  padding:6px;
+  border-radius:9px;
+  border:1px solid #a77438;
+  background:#fff0cf;
+  color:#302617;
+  font:700 clamp(12px,1.22vw,18px)/1.2 Georgia,serif;
+ }
+ .challenge-workspace .topic.selected {background:#ffedb8;box-shadow:inset 0 0 0 2px #c18a32,0 2px 3px #623b2b52}
+ .challenge-workspace .topic-art.story-sprite {width:min(100%,84px);height:auto;aspect-ratio:1}
+ .challenge-workspace .chosen-topic {color:#fff0cc;margin:10px 0 0;font-size:14px}
+ .challenge-help {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:8px}
+ .challenge-help .text-button {min-height:35px;color:#124030;text-decoration:underline}
+ .challenge-help .muted {font-size:12px}
+ .activity .challenge-topics>.field-label {color:#302617!important;font-size:18px!important}
+ @media(min-width:1050px) {
+  .activity .challenge-workspace {grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  .challenge-drafts {padding-left:16px;border-left:1px solid #cba467}
+ }
+ @media(min-width:1250px) {.challenge-workspace .topic-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+ .activity .listener-tabs {width:100%;max-width:none;display:flex;gap:5px;border:0;background:transparent;padding:0;margin:0 0 10px}
+ .activity .listener-tabs button {flex:1;min-width:0;justify-content:center;background:#f6e2bc;color:#2f2819;border:1px solid #b88a4a;border-radius:9px;font:700 clamp(13px,1.5vw,20px)/1.15 Georgia,serif;padding:7px}
+ .activity .listener-tabs button.active {background:linear-gradient(#194d3a,#062c21);border-color:#8c6638;color:#fff0cf}
+ .listener-stage-grid {display:grid;gap:12px}
+ .activity .listener-scene {display:flex;align-items:flex-end;min-height:clamp(260px,29vw,420px);padding:12px;border:1px solid #9f783f;border-radius:10px;background:#2c382b;overflow:hidden}
+ .activity .listener-scene .partner-illustration {inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 41%}
+ .activity .listener-scene .listener-panel {position:relative;width:min(100%,570px);max-width:100%;min-height:0;padding:10px 13px;margin:auto auto 0;background:#fff2d7e8;border:1px solid #ae7c3e;border-radius:12px;box-shadow:0 4px 12px #30241a66}
+ .activity .listener-scene .listener-panel :is(.mini-label,h3) {font-size:12px;margin:0 0 4px;padding:0;border:0;color:#3a301e}
+ .activity .listener-scene .listener-panel>p {font:700 clamp(15px,1.6vw,24px)/1.22 Georgia,serif;margin:0;color:#312519}
+ .listener-drafts {display:grid;align-content:start;gap:8px;min-width:0}
+ .listener-drafts>.secondary {justify-self:center;background:#fff0cd;border:1px solid #b3833c;border-radius:9px;color:#29261a;font:700 17px Georgia,serif}
+ .listener-drafts>p {font-size:14px;color:#493521;line-height:1.45}
+ .activity .listener-drafts .choice-card {padding:8px;background:#f5e4c3;border:1px solid #c09254;border-radius:10px}
+ .activity .listener-drafts .field-label {margin:0 0 7px;padding:8px}
+ .activity .listener-drafts textarea {min-height:60px}
+ @media(min-width:930px) {.listener-stage-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}}
+
+ .activity .hook-sheet>.mini-label,.activity .final-aside>h3 {color:#70291e;font-family:Georgia,serif}
+ .activity .final-aside>:is(p,ul,.response) {color:#4a321e}
+ .activity .final-aside>.response {background:#f3dda9;border-radius:8px;border-color:#ae7940}
+ .activity .final-aside .print-button {background:#fff0cf;border:1px solid #ae7839;color:#332719;border-radius:9px}
+ .lesson-main .lesson-footer>:is(.primary,.text-button) {border:1px solid #e8bb68;border-radius:12px;box-shadow:inset 0 0 0 2px #7f4f25,0 2px 0 #3b2919}
+ .app[data-activity='7'] .lesson-footer>.primary {background:linear-gradient(#7d332d,#4e211c);color:#fff0d0}
+
+ .activity .learning-lab {margin-top:24px}
+ .activity .lab-heading {padding:0 0 11px;border-bottom:1px solid #b98b50}
+ .activity .lab-heading h2 {font-weight:700;color:#293724}
+ .activity .example-panel blockquote {background:#fff3d5;border-color:#a77a3d}
+ .activity .learning-viewport {border:3px double #ab7535;border-radius:10px}
+ .activity .example-top {color:#605030}
+ .activity .example-picker button[aria-pressed=true] {background:#153e30;border-color:#a47a42;color:#fff2d5}
+
+ .app .workspace-dialog {
+  --paper:#f7e4bd;
+  --ink:#2d241a;
+  --green:#123f32;
+  --border:#c19759;
+  width:min(1060px,calc(100vw - 22px));
+  background:var(--parchment);
+  border:2px solid #be8f48;
+  border-radius:14px;
+  box-shadow:inset 0 0 0 2px #ffefbf,0 25px 90px #000a;
+ }
+ .app .workspace-banner h2 {font-weight:700}
+ .app .workspace-banner .lab-button {border-color:#e1b962}
+ .app .workspace-banner {border-bottom:2px solid #bd8e46}
+ .app .studio-preview .learning-viewport {border:3px double #b18143}
+ .app .studio-customizer legend {font:700 clamp(18px,2.5vw,28px)/1.12 Georgia,serif}
+ .app .guide-choices button {overflow:hidden;border:1px solid #b99056;background:#ffedbf;padding:0 0 5px;color:#392919}
+ .app .guide-choices button[aria-pressed=true] {border-color:#123f32;box-shadow:inset 0 0 0 1px #123f32;background:#fbeab6}
+ .app .guide-choices button>span {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:1.13;
+  border-radius:0;
+  background-image:none;
+  background-size:730% 517%;
+  background-repeat:no-repeat;
+  color:transparent;
+ }
+ .guide-choices [data-guide="mira"]>span{background-position:54% 36.8%}
+ .guide-choices [data-guide="leo"]>span{background-position:71.7% 36.8%}
+ .guide-choices [data-guide="zuri"]>span{background-position:89.2% 36.8%}
+ .guide-choices [data-guide="kai"]>span{background-position:54% 68.8%}
+ .guide-choices [data-guide="pip"]>span{background-position:71.7% 68.8%}
+ .guide-choices [data-guide="olive"]>span{background-position:89.2% 68.8%}
+ .app .guide-choices button>small {line-height:1.2}
+ .app .studio-settings {grid-column:1/-1;display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+ .app .studio-settings .appearance-options {flex:1 1 580px;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));margin:0}
+ .app .studio-settings .studio-reset {flex-shrink:0}
+ .app .appearance-options select {background:#fff5da;border-color:#b38854;color:#382a1b}
+ .app .progress-summary div {background:#ffedc9;border:1px solid #b78c54;color:#423421}
+ .app .progress-list li {background:#fbecd3;border-color:#d2ad74}
+ .app .progress-list button {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(45px,.42fr) auto;
+  gap:9px;
+  width:100%;
+  font:700 clamp(12px,1.3vw,17px)/1.25 Georgia,serif;
+  color:#3b2b1b;
+ }
+
+ @media(max-width:760px) {
+  .welcome-feature-content{max-width:none;padding:22px}
+  .welcome-feature h1{font-size:clamp(42px,11vw,64px)}
+  .welcome-mode-picker{gap:7px}
+  .welcome-mode-picker button{min-width:0}
+  .welcome-feature .start-button{min-height:53px}
+  .welcome-feature-bar{margin-top:8px}
+  .app .activity .activity-heading h1{font-size:clamp(28px,7vw,42px)}
+ }
+ @media(max-width:430px) {
+  .app .topbar .header-actions{gap:3px}
+  .app .topbar .header-actions .icon-btn,.app .topbar .teacher-btn{width:26px;min-width:26px;padding:2px}
+  .app .topbar .header-actions svg{width:16px;height:16px}
+  .app .topbar .brand{font-size:17px}
+  .app .workspace-banner{padding:12px}
+  .activity .listener-tabs{gap:3px}
+  .activity .listener-tabs button{font-size:12px}
+ }
+}

@@ -1,0 +1,132 @@
+import {test,expect} from '@playwright/test';
+import {lessons} from '../../src/content.js';
+const nav=(page,title)=>page.locator('.journey-item').filter({hasText:title}).click();
+test('all eight storybook pages show clear class flow and load their artwork',async({page})=>{
+ test.setTimeout(300000);
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.setViewportSize({width:1440,height:1000});await page.goto('/');
+ await page.getByRole('button',{name:'Let’s make an entrance'}).click();
+ await page.evaluate(()=>Promise.all(['approved-theatre.webp','bag-water-bottle.webp','characters.webp','partners.webp','topics.webp'].map(name=>new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>resolve(true);image.onerror=()=>reject(new Error('Artwork failed: '+name));image.src='/art/'+name}))));
+ for(const [i,lesson] of lessons.entries()){
+  await nav(page,lesson.title);await expect(page.getByRole('heading',{name:lesson.title,exact:true})).toBeVisible();
+  await expect(page.locator('.class-flow')).toBeVisible();await expect(page.locator('.class-flow li')).toHaveCount(i===0?4:3);
+  await expect(page.locator('.timer')).toContainText(`${lesson.time}:00`);
+  if(i===0)await page.getByRole('button',{name:'Reveal the speaker'}).click();
+  if(i===2)for(const card of ['Ask a question','Use a sound effect','Make a bold statement'])await page.getByRole('button',{name:new RegExp(card)}).click();
+  await page.screenshot({animations:'disabled',path:`test-results/storybook-page-${i+1}.png`,fullPage:true});
+ }
+ expect(errors).toEqual([]);
+});
+test('the complete original lesson, saved writing, listener choice, and print sheet',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('/');await expect(page.getByRole('heading',{name:/Make them/})).toBeVisible();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.screenshot({animations:'disabled',path:'test-results/welcome-desktop.png',fullPage:true});
+ await page.getByRole('button',{name:'Let’s make an entrance'}).click();
+ await expect(page.getByRole('img',{name:/green schoolbag/})).toHaveCount(0);
+ await page.getByRole('button',{name:'Reveal the speaker'}).click();
+ await expect(page.getByRole('img',{name:/green schoolbag/})).toBeVisible();
+ await expect(page.locator('.mystery-text blockquote')).toContainText('Could you take that water bottle out of my front pocket?');
+ await expect(page.getByRole('img',{name:/green schoolbag/})).toHaveAttribute('aria-label',/water bottle/);
+ await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await page.getByRole('button',{name:'I’d keep listening'}).first().click();
+ await expect(page.getByText('What do you hope the speaker says next?')).toBeVisible();
+ await page.getByRole('button',{name:'I’d keep listening'}).last().click();
+ await page.getByRole('button',{name:'What is a hook?'}).click();
+ await expect(page.getByText('A hook is an opening that makes your audience want to hear what comes next.')).toBeVisible();
+ await page.getByRole('button',{name:'Continue',exact:true}).click();
+ for(const title of ['Ask a question','Use a sound effect','Make a bold statement'])await page.getByRole('button',{name:new RegExp(title)}).click();
+ await expect(page.getByText('Which beginning would you most enjoy saying aloud?')).toBeVisible();
+ await page.screenshot({animations:'disabled',path:'test-results/hook-cards.png',fullPage:true});
+ await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await page.getByRole('button',{name:'Question',exact:true}).click();
+ await expect(page.getByText('Read the first word aloud. What can you hear?')).toBeVisible();
+ for(const [i,type] of ['Sound effect','Bold statement','Question'].entries()){
+  await page.getByRole('button',{name:type,exact:true}).click();
+  if(i<2)await page.getByRole('button',{name:'Next opening'}).click();
+ }
+ await expect(page.getByText('Read your favourite opening the way you think the speaker would say it.')).toBeVisible();
+ await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await expect(page.getByText('How would you feel if you got shorter',{exact:false})).toHaveCount(0);
+ await page.getByRole('button',{name:'Show an Idea'}).click();
+ await expect(page.getByText('How would you feel if you got shorter',{exact:false})).toBeVisible();
+ await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await page.getByRole('button',{name:/My shoes can fly/}).click();
+ await page.getByLabel('My first opening').fill('Whoosh! My shoes flew past the moon.');
+ await page.getByLabel('My second opening').fill('Would you chase your shoes across the sky?');
+ await page.reload();await expect(page.getByLabel('My first opening')).toHaveValue('Whoosh! My shoes flew past the moon.');
+ await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await expect(page.getByLabel('My first opening')).toHaveCount(0);
+ await page.getByRole('button',{name:'Show both hooks'}).click();
+ await page.getByRole('button',{name:'I’ll use this hook'}).first().click();
+ await page.getByLabel('My first opening').fill('Whoosh! My shoes flew past the moon. It happened at breakfast.');
+ await page.getByLabel('My second opening').fill('Would you chase your shoes across the sky tonight?');
+ await expect(page.getByRole('button',{name:'I’ll use this hook'}).first()).toHaveClass(/starred/);
+ await page.getByRole('button',{name:'Continue',exact:true}).click();
+ await expect(page.locator('.chosen-line')).toContainText('Whoosh!');
+ await expect(page.getByRole('button',{name:'Print / Save as PDF'})).toBeEnabled();
+ await page.emulateMedia({media:'print'});await expect(page.locator('.lesson-footer')).toBeHidden();
+ const hiddenPrintAncestors=await page.locator('.hook-sheet').evaluate(sheet=>{const hidden=[];for(let el=sheet;el;el=el.parentElement){const style=getComputedStyle(el);if(Number(style.opacity)<.99||style.visibility==='hidden'||style.display==='none')hidden.push(el.className||el.tagName)}return hidden});
+ expect(hiddenPrintAncestors).toEqual([]);
+ await page.pdf({path:'test-results/hook-sheet.pdf',format:'A4',printBackground:true});
+ await page.emulateMedia({media:'screen'});await page.screenshot({animations:'disabled',path:'test-results/final-sheet.png',fullPage:true});
+ await page.getByRole('button',{name:'Share my starred hook'}).click();
+ await expect(page.getByRole('dialog')).toContainText('Whoosh! My shoes flew past the moon.');
+ await page.getByRole('button',{name:'A question for the listener'}).click();
+ await expect(page.locator('.curiosity-reveal')).toHaveText('What are you curious about now?');
+ const stageBounds=await page.getByRole('dialog').boundingBox();expect(stageBounds.x).toBe(0);expect(stageBounds.y).toBe(0);
+ await page.screenshot({animations:'disabled',path:'test-results/sharing-stage.png'});
+ await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
+ await page.getByRole('button',{name:'Finish session'}).click();await expect(page.getByRole('button',{name:'Session complete'})).toBeVisible();
+ expect(errors).toEqual([]);
+});
+test('pair sheets stay independent and incomplete work cannot finish',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Pair practice'}).click();await page.getByRole('button',{name:'Let’s make an entrance'}).click();
+ await nav(page,'Your Two-Hook Challenge');
+ await page.getByLabel('My first opening').fill('Partner A question?');await page.getByLabel('My second opening').fill('Partner A surprise!');
+ await page.getByRole('button',{name:'Partner B',exact:true}).click();
+ await expect(page.getByLabel('My first opening')).toHaveValue('');
+ await page.getByLabel('My first opening').fill('Partner B sound!');await page.getByLabel('My second opening').fill('Partner B question?');
+ await page.reload();await page.getByRole('button',{name:'Partner A',exact:true}).click();
+ await expect(page.getByLabel('My first opening')).toHaveValue('Partner A question?');
+ await nav(page,'Try It on a Listener');await page.getByRole('button',{name:'Show both hooks'}).click();await page.getByRole('button',{name:'I’ll use this hook'}).first().click();
+ await nav(page,'Leave Us Curious');await expect(page.getByRole('button',{name:'Finish session'})).toBeDisabled();
+ await expect(page.getByRole('status').filter({hasText:'Finish the hook sheet'})).toContainText('Partner B');
+ await page.getByRole('button',{name:'Partner B',exact:true}).click();await expect(page.getByRole('button',{name:'Finish session'})).toBeDisabled();
+ await expect(page.locator('.hook-sheet')).toContainText('Partner B sound!');
+ await page.getByRole('button',{name:'Review partner work'}).click();await page.getByRole('button',{name:'Show both hooks'}).click();await page.getByRole('button',{name:'I’ll use this hook'}).last().click();
+ await nav(page,'Leave Us Curious');await expect(page.getByRole('button',{name:'Finish session'})).toBeEnabled();
+});
+test('timer survives navigation and refresh; reduced motion and reset keyboard support',async({page})=>{
+ await page.goto('/');await page.getByRole('button',{name:'Let’s make an entrance'}).click();await page.getByRole('button',{name:'Start activity timer'}).click();
+ await expect(page.locator('.timer')).not.toContainText('3:00');await page.getByRole('button',{name:'Pause activity timer'}).click();const before=await page.locator('.timer').textContent();
+ await nav(page,'Your Two-Hook Challenge');await nav(page,'Who Said That?');expect(await page.locator('.timer').textContent()).toBe(before);
+ await page.reload();expect(await page.locator('.timer').textContent()).toBe(before);
+ await page.getByRole('button',{name:'Reduce animation'}).click();await expect(page.locator('.app')).toHaveClass(/motion-off/);
+ await page.getByRole('button',{name:'New session'}).click();await expect(page.getByRole('button',{name:'Keep my work'})).toBeFocused();
+ await page.keyboard.press('Shift+Tab');await expect(page.getByRole('button',{name:'Start new session'})).toBeFocused();
+ await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);
+ await page.getByRole('button',{name:'New session'}).click();await page.getByRole('button',{name:'Start new session'}).click();await expect(page.getByRole('heading',{name:/Make them/})).toBeVisible();
+});
+test('mobile screens fit the viewport and all activities are reachable',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/');
+ await page.screenshot({animations:'disabled',path:'test-results/welcome-mobile.png',fullPage:true});
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ await page.getByRole('button',{name:'Let’s make an entrance'}).click();
+ for(const title of ['One Topic, Three Ways to Begin','Your Two-Hook Challenge','Try It on a Listener','Leave Us Curious']){
+  await page.getByRole('button',{name:'Activities',exact:true}).click();await nav(page,title);
+  await expect(page.getByRole('heading',{name:title,exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+ }
+ await page.screenshot({animations:'disabled',path:'test-results/final-mobile.png',fullPage:true});
+});
+test('teacher notes, custom topic, duplicate protection, and narrow phone layout',async({page})=>{
+ await page.setViewportSize({width:360,height:800});await page.goto('/');
+ await page.getByRole('button',{name:'Teacher guide'}).click();await expect(page.getByRole('dialog',{name:'Teacher guide'})).toBeVisible();await expect(page.getByRole('button',{name:'Close guide'})).toBeFocused();await page.keyboard.press('Escape');await expect(page.getByRole('button',{name:'Teacher guide'})).toBeFocused();
+ await page.getByRole('button',{name:'Let’s make an entrance'}).click();await page.getByRole('button',{name:'Activities',exact:true}).click();await nav(page,'Your Two-Hook Challenge');
+ await page.getByRole('button',{name:/My own idea/}).click();await page.getByLabel('My talk title').fill('My imaginative idea');
+ await page.getByLabel('My first opening').fill('Same opening');await page.getByLabel('My second opening').fill('same opening');
+ await page.getByRole('button',{name:'Activities',exact:true}).click();await nav(page,'Try It on a Listener');await page.getByRole('button',{name:'Show both hooks'}).click();await page.getByRole('button',{name:'I’ll use this hook'}).first().click();
+ await page.getByRole('button',{name:'Activities',exact:true}).click();await nav(page,'Leave Us Curious');await expect(page.getByRole('button',{name:'Finish session'})).toBeDisabled();
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+});

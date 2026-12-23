@@ -1,0 +1,8 @@
+dialog.teacher-drawer{margin:0 0 0 auto;left:auto;bottom:0;max-height:none;max-width:min(450px,100vw);width:450px;border:0;border-left:1px solid #b3c58b;overflow-y:auto;color:#203c32}
+dialog.teacher-drawer::backdrop{background:#001d19a8;backdrop-filter:blur(3px)}
+.reset-dialog{inset:0;margin:auto;width:480px;max-width:calc(100vw - 32px);border:0;color:#203c32;box-shadow:0 20px 80px #0006}.reset-dialog::backdrop{background:#001d19a8;backdrop-filter:blur(3px)}
+dialog.sharing-stage{margin:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0}dialog.sharing-stage::backdrop{background:#05241f}
+.chosen-topic{margin:22px 0 10px;padding:14px 18px;background:#082c24df;border:1px solid #cbb36c66;border-radius:12px;color:#f5edce;line-height:1.6;font-size:16px;overflow-wrap:anywhere}.chosen-topic strong{color:#ffe5a0}
+.pair-completion{padding:14px 18px;border-radius:12px;background:#082c24e8;color:#f8dfaa;border:1px solid #ceb26580;font-size:15px;line-height:1.7;margin-top:18px}.learner-bar .complete-mark{color:#375b2d}
+@media(max-width:760px){dialog.teacher-drawer{width:100%;max-width:100vw}.chosen-topic,.pair-completion{font-size:15px}.app .save-status{max-height:50px;overflow:hidden}}
+@media print{dialog.teacher-drawer,.pair-completion,.chosen-topic{display:none!important}}
