@@ -38,8 +38,8 @@ export default function ListeningMystery({objectIndex, onSelectObject, onExplore
     <div className="mystery-question">{revealed ? 'What else might this ' + object.name.toLowerCase() + ' say?' : 'Who do you think is speaking? What gave it away?'}</div>
    </section>
    <div className="mystery-object-stage object-voice-stage">
-   <button className="mystery-bag-stage story-object-target" type="button" onClick={nextMystery}
-    aria-label={revealed ? object.name + '. Next mystery' : 'Next mystery, ' + (index + 1) + ' of ' + storyObjects.length}>
+   <button className="mystery-bag-stage story-object-target" type="button" onClick={revealed ? nextMystery : toggleReveal}
+    aria-label={revealed ? object.name + '. Next mystery' : 'Reveal the mystery speaker'}>
     {revealed ? <>
      <span className="mystery-rays" aria-hidden="true">✦</span>
      <img className="bag story-object-hero" src={objectArt(object)} alt=""/>
